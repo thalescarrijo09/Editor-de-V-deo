@@ -17,3 +17,4 @@ output/*.mp4
 .DS_Store
 *.log
 motion_project/node_modules/
+motion_project_9x16/node_modules

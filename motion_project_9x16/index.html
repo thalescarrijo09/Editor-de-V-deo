@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Sinal e Prazo — Móveis Planejados (9:16 60fps)</title>
+<style>
+  @font-face {
+    font-family: "Montserrat";
+    src: url("assets/Montserrat-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Montserrat";
+    src: url("assets/Montserrat-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #FAF6F0;
+    font-family: "Montserrat", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #FAF6F0;
+  }
+
+  /* Animated kinetic warm-cream background with subtle dotted grid & ambient glow */
+  #bg-dots {
+    position: absolute;
+    inset: -120px;
+    background-image: radial-gradient(rgba(17, 75, 82, 0.13) 2.2px, transparent 2.2px);
+    background-size: 38px 38px;
+    pointer-events: none;
+  }
+  #bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(232, 122, 72, 0.14), transparent 48%),
+      radial-gradient(circle at 82% 76%, rgba(17, 75, 82, 0.12), transparent 52%);
+    pointer-events: none;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+  }
+
+  /* ==================== SCENE 1: KINETIC BRAND OPEN ==================== */
+  #s1-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 255px;
+  }
+  #s1-logo {
+    width: 224px;
+    height: 224px;
+    border-radius: 44px;
+    box-shadow: 0 24px 52px rgba(17, 75, 82, 0.20), 0 6px 16px rgba(0, 0, 0, 0.08);
+    transform-origin: center;
+  }
+  #s1-title {
+    margin-top: 38px;
+    font-size: 86px;
+    font-weight: 800;
+    color: #114B52;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    text-align: center;
+  }
+  #s1-sub1 {
+    margin-top: 20px;
+    font-size: 40px;
+    font-weight: 700;
+    color: #25303B;
+    text-align: center;
+  }
+  #s1-sub2 {
+    margin-top: 6px;
+    font-size: 56px;
+    font-weight: 800;
+    color: #E87A48;
+    letter-spacing: -1px;
+    text-align: center;
+  }
+  #s1-sub3 {
+    margin-top: 16px;
+    font-size: 31px;
+    font-weight: 700;
+    color: #5D6A75;
+    text-align: center;
+  }
+
+  #s1-cards {
+    margin-top: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+  }
+  .chaos-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 24px 38px;
+    min-width: 670px;
+    background: #FFFFFF;
+    border-radius: 26px;
+    box-shadow: 0 18px 40px rgba(17, 75, 82, 0.13), 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 2.5px solid rgba(17, 75, 82, 0.08);
+    font-size: 35px;
+    font-weight: 800;
+    color: #163038;
+    transform-origin: center;
+  }
+  .chaos-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  #s1-pill {
+    margin-top: 46px;
+    padding: 24px 52px;
+    background: linear-gradient(135deg, #E87A48 0%, #D96231 100%);
+    color: #FFFFFF;
+    font-size: 39px;
+    font-weight: 800;
+    border-radius: 999px;
+    box-shadow: 0 22px 46px rgba(232, 122, 72, 0.42);
+    letter-spacing: -0.5px;
+  }
+
+  /* ==================== SHARED TOP EYEBROW & FLOATING 2.5D BROWSER ==================== */
+  .top-header {
+    position: absolute;
+    top: 215px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .eyebrow-pill {
+    padding: 10px 26px;
+    border-radius: 999px;
+    background: rgba(17, 75, 82, 0.10);
+    border: 2px solid rgba(17, 75, 82, 0.16);
+    color: #114B52;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .scene-heading {
+    font-size: 52px;
+    font-weight: 800;
+    color: #114B52;
+    letter-spacing: -1.2px;
+    text-align: center;
+  }
+
+  .stage-3d {
+    position: absolute;
+    inset: 0;
+    perspective: 1600px;
+    perspective-origin: 50% 46%;
+  }
+
+  .browser-frame {
+    position: absolute;
+    left: 50%;
+    background: #F4F6FA;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow:
+      0 42px 86px rgba(17, 75, 82, 0.24),
+      0 14px 28px rgba(0, 0, 0, 0.11),
+      0 0 0 2px rgba(17, 75, 82, 0.10);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .browser-bar {
+    height: 44px;
+    background: linear-gradient(180deg, #F8FAFC 0%, #EDF1F6 100%);
+    border-bottom: 1.5px solid #DFE5EE;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 9px;
+  }
+  .dot-r { width: 13px; height: 13px; border-radius: 50%; background: #FF5F56; }
+  .dot-y { width: 13px; height: 13px; border-radius: 50%; background: #FFBD2E; }
+  .dot-g { width: 13px; height: 13px; border-radius: 50%; background: #27C93F; }
+  .url-pill {
+    margin-left: 16px;
+    padding: 5px 18px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .url-lock {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: #114B52;
+    display: inline-block;
+  }
+
+  .ui-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #F4F6FA;
+  }
+  .ui-plate {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Calibrated overlay highlights inside UI viewport */
+  .ui-highlight {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 14px;
+    opacity: 0;
+  }
+
+  /* ==================== SCENE 2: KANBAN BOARD ==================== */
+  #s2-browser {
+    width: 964px;
+    top: 382px;
+    margin-left: -482px;
+  }
+  #s2-card-drag {
+    position: absolute;
+    transform-origin: center;
+    pointer-events: none;
+    border-radius: 14px;
+    z-index: 12;
+  }
+  #s2-stages-wrap {
+    position: absolute;
+    top: 1126px;
+    left: 48px;
+    width: 984px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .stage-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 24px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 2.5px solid rgba(17, 75, 82, 0.14);
+    color: #1E3A40;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(17, 75, 82, 0.09);
+    transform-origin: center;
+  }
+  .stage-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(17, 75, 82, 0.12);
+    color: #114B52;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage-chip.active {
+    background: #114B52;
+    border-color: #114B52;
+    color: #FFFFFF;
+    box-shadow: 0 14px 32px rgba(17, 75, 82, 0.34);
+  }
+  .stage-chip.active .stage-num {
+    background: #E87A48;
+    color: #FFFFFF;
+  }
+
+  /* ==================== SCENE 3: MEDIÇÃO VENCIDA ==================== */
+  #s3-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 44%, transparent 32%, rgba(17, 36, 40, 0.20) 100%);
+    pointer-events: none;
+  }
+  #s3-card-frame {
+    position: absolute;
+    width: 892px;
+    top: 258px;
+    left: 50%;
+    margin-left: -446px;
+    background: #F4F6FA;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow:
+      0 42px 92px rgba(17, 45, 50, 0.28),
+      0 0 0 2.5px rgba(220, 38, 38, 0.16);
+  }
+  #s3-sparkle {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 15;
+  }
+
+  /* ==================== SCENE 4: PAINEL DA LOJA ==================== */
+  #s4-browser {
+    width: 964px;
+    top: 372px;
+    margin-left: -482px;
+  }
+  .kpi-counter {
+    position: absolute;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    white-space: nowrap;
+    padding-left: 2px;
+    z-index: 10;
+    opacity: 0;
+  }
+
+  /* ==================== SCENE 5: CLIENTES & IDENTIDADE ==================== */
+  #s5-pills-row {
+    position: absolute;
+    top: 222px;
+    left: 40px;
+    width: 1000px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    z-index: 10;
+  }
+  .mod-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 26px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 2.5px solid rgba(17, 75, 82, 0.15);
+    color: #114B52;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 12px 26px rgba(17, 75, 82, 0.12);
+  }
+  .mod-pill.active {
+    background: #114B52;
+    border-color: #114B52;
+    color: #FFFFFF;
+    box-shadow: 0 14px 32px rgba(17, 75, 82, 0.30);
+  }
+  #s5-browser {
+    width: 964px;
+    top: 404px;
+    margin-left: -482px;
+  }
+  #s5-viewport {
+    position: relative;
+    width: 964px;
+    height: 740px;
+    overflow: hidden;
+    background: #F4F6FA;
+  }
+  #s5-pane-clientes, #s5-pane-identidade {
+    position: absolute;
+    left: 0;
+    width: 964px;
+  }
+  #s5-pane-clientes { top: 18px; }
+  #s5-pane-identidade { top: 0; }
+
+  .orbit-dot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 20;
+  }
+
+  /* ==================== SCENE 6: 3D FLIP OFFER END CARD ==================== */
+  #scene-6 {
+    background: radial-gradient(circle at 50% 24%, #18626B 0%, #114B52 54%, #0A3238 100%);
+  }
+  #s6-dots {
+    position: absolute;
+    inset: -80px;
+    background-image: radial-gradient(rgba(250, 246, 240, 0.11) 2px, transparent 2px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  #s6-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 265px 52px 0;
+    transform-origin: center;
+  }
+  #s6-logo {
+    width: 196px;
+    height: 196px;
+    border-radius: 40px;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.34);
+  }
+  #s6-urgency {
+    margin-top: 44px;
+    padding: 18px 42px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #E87A48 0%, #F08A56 100%);
+    color: #FFFFFF;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 16px 40px rgba(232, 122, 72, 0.45);
+    text-align: center;
+  }
+  #s6-cards {
+    margin-top: 44px;
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    justify-content: center;
+  }
+  .price-card {
+    width: 452px;
+    padding: 36px 24px;
+    background: #FAF6F0;
+    border-radius: 30px;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .price-label {
+    font-size: 24px;
+    font-weight: 800;
+    color: #4D6268;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .price-val {
+    font-size: 64px;
+    font-weight: 800;
+    color: #114B52;
+    letter-spacing: -1.5px;
+  }
+  .price-val span {
+    font-size: 32px;
+    color: #51666C;
+  }
+  #s6-old-price {
+    margin-top: 40px;
+    position: relative;
+    font-size: 34px;
+    font-weight: 700;
+    color: rgba(250, 246, 240, 0.85);
+    padding: 6px 18px;
+  }
+  #s6-strike-svg {
+    position: absolute;
+    inset: -8px -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 16px);
+    overflow: visible;
+    pointer-events: none;
+  }
+  #s6-question {
+    margin-top: 52px;
+    font-size: 40px;
+    font-weight: 800;
+    color: #FFFFFF;
+    text-align: center;
+    line-height: 1.32;
+    max-width: 860px;
+  }
+  #s6-question .hl-gold {
+    color: #F6C553;
+  }
+  #s6-cta-wrap {
+    margin-top: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #s6-cta-btn {
+    padding: 28px 68px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #E87A48 0%, #DC632F 100%);
+    color: #FFFFFF;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    box-shadow: 0 22px 54px rgba(232, 122, 72, 0.54), 0 0 0 4px rgba(255, 255, 255, 0.18);
+  }
+
+  /* ==================== PLAYFUL KINETIC CAPTIONS (9:16 SAFE ZONE) ==================== */
+  .cap-slot {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    pointer-events: none;
+    z-index: 35;
+  }
+  .cap-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 44px;
+    border-radius: 999px;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    box-shadow: 0 20px 44px rgba(17, 45, 50, 0.24);
+    text-align: center;
+    max-width: 960px;
+    line-height: 1.18;
+    opacity: 0;
+  }
+  .cap-teal { background: #114B52; color: #FFFFFF; }
+  .cap-coral { background: #E87A48; color: #FFFFFF; }
+  .cap-cream {
+    background: #FFFFFF;
+    color: #114B52;
+    border: 3px solid #114B52;
+  }
+  .cap-crimson {
+    background: #DC2626;
+    color: #FFFFFF;
+    padding: 6px 20px;
+    border-radius: 14px;
+    display: inline-block;
+  }
+  .cap-swoosh-word {
+    position: relative;
+    color: #E87A48;
+    display: inline-block;
+  }
+  .cap-swoosh-svg {
+    position: absolute;
+    left: -6px;
+    bottom: -11px;
+    width: calc(100% + 12px);
+    height: 16px;
+    overflow: visible;
+  }
+
+  /* ==================== TRANSITION OVERLAYS ==================== */
+  #radial-wipe {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2400px;
+    height: 2400px;
+    margin-left: -1200px;
+    margin-top: -1200px;
+    border-radius: 50%;
+    background: #114B52;
+    transform: scale(0);
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* ==================== ANIMATED SVG CURSOR & CLICK RIPPLES ==================== */
+  #cursor-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+  }
+  #svg-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58px;
+    height: 58px;
+    transform-origin: 8px 6px;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.30));
+    opacity: 0;
+  }
+  .ripple-ring {
+    position: absolute;
+    width: 92px;
+    height: 92px;
+    margin-left: -46px;
+    margin-top: -46px;
+    border-radius: 50%;
+    border: 5px solid #E87A48;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-dots"></div>
+  <div id="bg-glow"></div>
+
+  <!-- ==================== SCENE 1 ==================== -->
+  <div id="scene-1" class="scene">
+    <div id="s1-wrap">
+      <img id="s1-logo" src="assets/logo_mark.png" alt="Sinal e Prazo" />
+      <div id="s1-title">Sinal e Prazo</div>
+      <div id="s1-sub1">Para lojas de</div>
+      <div id="s1-sub2">móveis planejados</div>
+      <div id="s1-sub3">do sinal à entrega</div>
+
+      <div id="s1-cards">
+        <div id="s1-c1" class="chaos-card">
+          <div class="chaos-icon" style="background:#E6F8EE;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.48 2 2 6.13 2 11.23c0 1.88.62 3.63 1.68 5.09L2.4 21.6l5.55-1.45A10.6 10.6 0 0 0 12 20.46c5.52 0 10-4.13 10-9.23S17.52 2 12 2Z" fill="#16A34A"/>
+              <path d="M8.8 11.2h6.4M8.8 8.4h4.2M8.8 14h4.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>Orçamento no WhatsApp</span>
+        </div>
+
+        <div id="s1-c2" class="chaos-card">
+          <div class="chaos-icon" style="background:#E3F4F5;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="5" width="14" height="14" rx="3.5" transform="rotate(45 12 12)" fill="#114B52"/>
+              <path d="M9.5 12l1.8 1.8L15 10" stroke="#FAF6F0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Sinal no Pix</span>
+        </div>
+
+        <div id="s1-c3" class="chaos-card">
+          <div class="chaos-icon" style="background:#FEF3C7;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="3" width="16" height="18" rx="2.5" fill="#F59E0B"/>
+              <path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>Medição no caderno</span>
+        </div>
+      </div>
+
+      <div id="s1-pill">Restante enorme na entrega?</div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 2 ==================== -->
+  <div id="scene-2" class="scene">
+    <div id="s2-header" class="top-header">
+      <div class="eyebrow-pill">Quadro de Projetos</div>
+      <div class="scene-heading">Pedidos da sua loja</div>
+    </div>
+
+    <div class="stage-3d">
+      <div id="s2-browser" class="browser-frame">
+        <div class="browser-bar">
+          <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          <div class="url-pill"><span class="url-lock"></span>app.sinaleprazo.com.br/pedidos</div>
+        </div>
+        <div id="s2-vp" class="ui-viewport">
+          <img id="s2-img" class="ui-plate" src="assets/ui_pedidos_no_clinica.png" alt="Pedidos Kanban" />
+          <div id="s2-hl-pill0" class="ui-highlight"></div>
+          <div id="s2-hl-pill1" class="ui-highlight"></div>
+          <div id="s2-hl-pill2" class="ui-highlight"></div>
+          <div id="s2-hl-col0" class="ui-highlight"></div>
+          <div id="s2-hl-col1" class="ui-highlight"></div>
+          <div id="s2-hl-col2" class="ui-highlight"></div>
+          <img id="s2-card-drag" src="assets/card_clinica_sorriso.png" alt="Clínica Sorriso" />
+        </div>
+      </div>
+    </div>
+
+    <div id="s2-stages-wrap">
+      <div id="stg-0" class="stage-chip"><span class="stage-num">1</span>Orçamento</div>
+      <div id="stg-1" class="stage-chip"><span class="stage-num">2</span>Medição</div>
+      <div id="stg-2" class="stage-chip"><span class="stage-num">3</span>Projeto aprovado</div>
+      <div id="stg-3" class="stage-chip"><span class="stage-num">4</span>Produção</div>
+      <div id="stg-4" class="stage-chip"><span class="stage-num">5</span>Instalação</div>
+    </div>
+
+    <div class="cap-slot" style="top:1388px;">
+      <div id="s2-cap1" class="cap-pill cap-teal">Cada projeto num quadro só!</div>
+      <div id="s2-cap2" class="cap-pill cap-coral" style="position:absolute;">Com as etapas da sua loja</div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 3 ==================== -->
+  <div id="scene-3" class="scene">
+    <div id="s3-vignette"></div>
+    <div class="stage-3d">
+      <div id="s3-card-frame">
+        <div id="s3-vp" class="ui-viewport">
+          <img id="s3-img" class="ui-plate" src="assets/ui_medicao.png" alt="Medição vencida" />
+          <div id="s3-hl-vencido" class="ui-highlight"></div>
+          <div id="s3-hl-restante" class="ui-highlight"></div>
+          <svg id="s3-sparkle" viewBox="0 0 48 48" fill="none">
+            <path d="M24 2L28.5 19.5L46 24L28.5 28.5L24 46L19.5 28.5L2 24L19.5 19.5L24 2Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-slot" style="top:1265px;">
+      <div id="s3-cap1" class="cap-pill cap-teal">
+        Medição vencida em <span class="cap-crimson">VERMELHO!</span>
+      </div>
+      <div id="s3-cap2" class="cap-pill cap-cream">
+        Descubra&nbsp;<span class="cap-swoosh-word">pelo sistema...
+          <svg class="cap-swoosh-svg" viewBox="0 0 260 18" fill="none" preserveAspectRatio="none">
+            <path id="s3-swoosh-path" d="M4 12 C 68 3, 184 3, 256 11" stroke="#E87A48" stroke-width="6.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </div>
+      <div id="s3-cap3" class="cap-pill cap-coral">...não pela cobrança do cliente!</div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 4 ==================== -->
+  <div id="scene-4" class="scene">
+    <div id="s4-header" class="top-header">
+      <div class="eyebrow-pill">Controle Financeiro</div>
+      <div class="scene-heading">Painel da loja</div>
+    </div>
+
+    <div class="stage-3d">
+      <div id="s4-browser" class="browser-frame">
+        <div class="browser-bar">
+          <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          <div class="url-pill"><span class="url-lock"></span>app.sinaleprazo.com.br/painel</div>
+        </div>
+        <div id="s4-vp" class="ui-viewport">
+          <img id="s4-img" class="ui-plate" src="assets/ui_painel.png" alt="Painel da loja" />
+          <div id="s4-hl-entrou" class="ui-highlight"></div>
+          <div id="s4-hl-saiu" class="ui-highlight"></div>
+          <div id="s4-hl-saldo" class="ui-highlight"></div>
+          <div id="s4-hl-receber" class="ui-highlight"></div>
+          <div id="kpi-entrou" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+          <div id="kpi-saiu" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+          <div id="kpi-saldo" class="kpi-counter" style="color:#156E3D;">R$ 0,00</div>
+          <div id="kpi-receber" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+          <div id="kpi-rec-mes" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+          <div id="kpi-custos-mes" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+          <div id="kpi-lucro-mes" class="kpi-counter" style="color:#156E3D;">R$ 0,00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-slot" style="top:1310px;">
+      <div id="s4-cap1" class="cap-pill cap-teal">Entrou de sinal e saiu de material</div>
+      <div id="s4-cap2" class="cap-pill cap-coral" style="position:absolute;">Quanto falta receber na hora!</div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 5 ==================== -->
+  <div id="scene-5" class="scene">
+    <div id="s5-pills-row">
+      <div id="mod-clientes" class="mod-pill">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2.2"/><path d="M3 19c0-3.2 2.7-5 6-5s6 1.8 6 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/><path d="M16.5 14.5c2.2.3 4.2 1.7 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Clientes
+      </div>
+      <div id="mod-mdf" class="mod-pill">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M9 10v10" stroke="currentColor" stroke-width="2.2"/></svg>
+        Compras de MDF
+      </div>
+      <div id="mod-ferragens" class="mod-pill">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="currentColor" stroke-width="2"/></svg>
+        Estoque de ferragens
+      </div>
+    </div>
+
+    <div class="stage-3d">
+      <div id="s5-browser" class="browser-frame">
+        <div class="browser-bar">
+          <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          <div id="s5-url" class="url-pill"><span class="url-lock"></span>app.sinaleprazo.com.br/clientes</div>
+        </div>
+        <div id="s5-viewport">
+          <div id="s5-pane-clientes">
+            <img id="s5a-img" class="ui-plate" src="assets/ui_clientes.png" alt="Clientes" />
+            <div id="s5a-hl-carlos" class="ui-highlight"></div>
+            <div id="s5a-hl-clinica" class="ui-highlight"></div>
+          </div>
+          <div id="s5-pane-identidade">
+            <img id="s5b-img" class="ui-plate" src="assets/ui_identidade.png" alt="Identidade da loja" />
+            <div id="s5b-hl-logo" class="ui-highlight"></div>
+            <div id="s5b-hl-paleta" class="ui-highlight"></div>
+            <div id="s5b-hl-salvar" class="ui-highlight"></div>
+            <div id="orb-0" class="orbit-dot" style="background:#114B52;"></div>
+            <div id="orb-1" class="orbit-dot" style="background:#E87A48;"></div>
+            <div id="orb-2" class="orbit-dot" style="background:#8E2949;"></div>
+            <div id="orb-3" class="orbit-dot" style="background:#3B82F6;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-slot" style="top:1310px;">
+      <div id="s5-cap1" class="cap-pill cap-teal">Tudo no mesmo lugar!</div>
+      <div id="s5-cap2" class="cap-pill cap-coral" style="position:absolute;">Com a logo e as cores da sua loja!</div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 6 ==================== -->
+  <div id="scene-6" class="scene">
+    <div id="s6-dots"></div>
+    <div id="s6-wrap">
+      <img id="s6-logo" src="assets/logo_mark.png" alt="Sinal e Prazo" />
+      <div id="s6-urgency">3 VAGAS DE LOJA FUNDADORA</div>
+
+      <div id="s6-cards">
+        <div id="s6-card1" class="price-card">
+          <div class="price-label">Implantação</div>
+          <div class="price-val">R$ 197</div>
+        </div>
+        <div id="s6-card2" class="price-card">
+          <div class="price-label">Mensalidade</div>
+          <div class="price-val">R$ 67<span>/mês</span></div>
+        </div>
+      </div>
+
+      <div id="s6-old-price">
+        Preço normal: R$ 497 + R$ 79/mês
+        <svg id="s6-strike-svg" viewBox="0 0 640 46" fill="none" preserveAspectRatio="none">
+          <path id="s6-strike-path" d="M6 34 L 634 10" stroke="#E87A48" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div id="s6-question">
+        Quer ver em <span class="hl-gold">15 minutos,<br/>sem compromisso?</span>
+      </div>
+
+      <div id="s6-cta-wrap">
+        <div id="s6-cta-btn">sinaleprazo.com.br</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="radial-wipe"></div>
+
+  <!-- ==================== ANIMATED SVG CURSOR LAYER ==================== -->
+  <div id="cursor-layer">
+    <div id="ripple-1" class="ripple-ring"></div>
+    <div id="ripple-2" class="ripple-ring"></div>
+    <div id="ripple-3" class="ripple-ring"></div>
+    <svg id="svg-cursor" viewBox="0 0 36 36" fill="none">
+      <path d="M6.5 4.2L29.5 18.8L18.4 20.6L13.1 30.8L6.5 4.2Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<script src="animation.js"></script>
+</body>
+</html>
