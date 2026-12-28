@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, initial-scale=1.0" />
+<title>Sinal e Prazo — 60fps 2.5D Motion Commercial</title>
+<style>
+  @font-face {
+    font-family: 'BrandSans';
+    src: url('./assets/Montserrat-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'BrandSans';
+    src: url('./assets/Montserrat-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #FAF6F0;
+    font-family: 'BrandSans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #FAF6F0;
+    perspective: 1500px;
+  }
+
+  /* Ambient drifting dot-grid & soft radial light */
+  #bg-cream {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(232, 122, 72, 0.10) 0%, transparent 46%),
+      radial-gradient(circle at 82% 78%, rgba(17, 75, 82, 0.10) 0%, transparent 48%),
+      #FAF6F0;
+  }
+  #bg-dots {
+    position: absolute;
+    inset: -120px;
+    background-image: radial-gradient(rgba(17, 75, 82, 0.14) 1.6px, transparent 1.6px);
+    background-size: 38px 38px;
+    will-change: transform;
+  }
+
+  /* Scene layers */
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+    transform-style: preserve-3d;
+  }
+  .scene.active { display: block; }
+
+  /* ==================== SCENE 1: KINETIC BRAND INTRO ==================== */
+  #s1-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 95px;
+    transform-origin: center center;
+  }
+  #s1-logo {
+    width: 210px;
+    height: 210px;
+    border-radius: 40px;
+    box-shadow: 0 24px 55px rgba(17, 75, 82, 0.20), 0 4px 14px rgba(232, 122, 72, 0.18);
+    will-change: transform, opacity;
+  }
+  #s1-title {
+    margin-top: 28px;
+    font-size: 86px;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    color: #114B52;
+    text-shadow: 0 4px 18px rgba(17, 75, 82, 0.10);
+  }
+  #s1-sub {
+    margin-top: 10px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #2A3437;
+    opacity: 0.92;
+  }
+
+  .chaos-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 30px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    border: 2.5px solid rgba(17, 75, 82, 0.12);
+    box-shadow: 0 22px 48px rgba(17, 75, 82, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+    font-size: 33px;
+    font-weight: 800;
+    color: #163034;
+    will-change: transform, opacity;
+  }
+  .chaos-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  #s1-coral-pill {
+    position: absolute;
+    left: 50%;
+    top: 845px;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #F08552 0%, #E87A48 100%);
+    color: #FFFFFF;
+    font-size: 46px;
+    font-weight: 800;
+    padding: 22px 48px;
+    border-radius: 999px;
+    box-shadow: 0 22px 46px rgba(232, 122, 72, 0.42), 0 0 0 5px rgba(232, 122, 72, 0.18);
+    white-space: nowrap;
+  }
+
+  /* ==================== FLOATING 2.5D BROWSER STAGE (S2, S4, S5) ==================== */
+  .browser-rig {
+    position: absolute;
+    left: 190px;
+    top: 112px;
+    width: 1540px;
+    height: 734px;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .browser-window {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    background: #FFFFFF;
+    overflow: hidden;
+    box-shadow:
+      0 42px 95px rgba(17, 45, 52, 0.24),
+      0 14px 32px rgba(17, 45, 52, 0.14),
+      0 0 0 1.5px rgba(17, 75, 82, 0.14);
+  }
+  .browser-bar {
+    height: 42px;
+    background: linear-gradient(180deg, #F8F4F6 0%, #EFE8EC 100%);
+    border-bottom: 1px solid rgba(142, 41, 73, 0.12);
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 9px;
+  }
+  .mac-dot { width: 13px; height: 13px; border-radius: 50%; }
+  .mac-r { background: #FF5F57; }
+  .mac-y { background: #FEBC2E; }
+  .mac-g { background: #28C840; }
+  .browser-url {
+    margin-left: 24px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(142, 41, 73, 0.12);
+    border-radius: 8px;
+    padding: 4px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #5E4A52;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ui-viewport {
+    position: relative;
+    width: 1540px;
+    height: 692px;
+    overflow: hidden;
+    background: #FBF4F6;
+  }
+  .ui-plate {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+
+  /* Interactive UI highlight layers inside ui-viewport */
+  .ui-highlight {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 12px;
+    opacity: 0;
+    will-change: transform, opacity, box-shadow;
+  }
+
+  /* Draggable Clínica Vida Plena card layer */
+  #s2-card-clinica {
+    position: absolute;
+    transform-origin: center center;
+    border-radius: 10px;
+    will-change: transform, filter;
+    z-index: 12;
+  }
+
+  /* ==================== SCENE 3: PRODUZINDO CLOSE-UP ==================== */
+  #s3-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 33% 50%, transparent 28%, rgba(17, 50, 56, 0.24) 100%);
+    pointer-events: none;
+  }
+  #s3-rig {
+    position: absolute;
+    left: 165px;
+    top: 125px;
+    width: 740px;
+    height: 790px;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  #s3-card-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #FCF4F6;
+    box-shadow:
+      0 42px 90px rgba(17, 50, 56, 0.26),
+      0 12px 28px rgba(142, 41, 73, 0.14),
+      0 0 0 2px rgba(142, 41, 73, 0.16);
+  }
+  #s3-caption-col {
+    position: absolute;
+    left: 965px;
+    top: 230px;
+    width: 820px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  /* ==================== SCENE 4: ANIMATED KPI COUNTERS & BAR CHART ==================== */
+  .kpi-counter-box {
+    position: absolute;
+    background: #FFFFFF;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 14px;
+    opacity: 0;
+    transform-origin: center center;
+    z-index: 10;
+  }
+  .kpi-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    color: #5A4B52;
+    text-transform: uppercase;
+  }
+  .kpi-val {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #82737A;
+    margin-top: 2px;
+  }
+  #s4-chart-mask-cover {
+    position: absolute;
+    background: #FFFFFF;
+    z-index: 8;
+    pointer-events: none;
+  }
+  #s4-chart-tooltip {
+    position: absolute;
+    background: #114B52;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(17, 75, 82, 0.35);
+    white-space: nowrap;
+    opacity: 0;
+    z-index: 15;
+    transform: translate(-50%, -100%);
+  }
+
+  /* ==================== SCENE 5: ORBITING SWATCHES & ROW WAVES ==================== */
+  #s5-orbit-ring {
+    position: absolute;
+    pointer-events: none;
+    z-index: 16;
+    opacity: 0;
+  }
+  .swatch-dot {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30);
+    transform: translate(-50%, -50%);
+  }
+
+  /* ==================== SCENE 6: 3D FLIP END CARD ==================== */
+  #scene-6 {
+    background: radial-gradient(circle at 50% 24%, #1A6770 0%, #114B52 58%, #0B353A 100%);
+  }
+  #s6-radial-wipe {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 24%, #1A6770 0%, #114B52 58%, #0B353A 100%);
+  }
+  #s6-grid {
+    position: absolute;
+    inset: -100px;
+    background-image: radial-gradient(rgba(250, 246, 240, 0.10) 1.6px, transparent 1.6px);
+    background-size: 42px 42px;
+  }
+  #s6-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 36px 96px;
+  }
+  #s6-logo {
+    width: 164px;
+    height: 164px;
+    border-radius: 32px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);
+  }
+  #s6-urgency {
+    background: linear-gradient(135deg, #F28754 0%, #E87A48 100%);
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 14px 38px;
+    border-radius: 999px;
+    box-shadow: 0 14px 34px rgba(232, 122, 72, 0.45), 0 0 0 6px rgba(232, 122, 72, 0.22);
+  }
+  #s6-pricing-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 6px;
+  }
+  .price-card {
+    background: #FAF6F0;
+    border-radius: 24px;
+    padding: 26px 46px;
+    min-width: 440px;
+    text-align: center;
+    box-shadow: 0 26px 54px rgba(0, 0, 0, 0.26);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+  }
+  .price-kicker {
+    font-size: 24px;
+    font-weight: 700;
+    color: #55676A;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .price-amount {
+    margin-top: 6px;
+    font-size: 56px;
+    font-weight: 800;
+    color: #114B52;
+    letter-spacing: -1.2px;
+  }
+  #s6-anchor-wrap {
+    position: relative;
+    display: inline-block;
+    font-size: 32px;
+    font-weight: 700;
+    color: rgba(250, 246, 240, 0.86);
+    padding: 4px 16px;
+  }
+  #s6-strike-svg {
+    position: absolute;
+    inset: -6px -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 12px);
+    overflow: visible;
+  }
+  #s6-question {
+    font-size: 40px;
+    font-weight: 800;
+    color: #FAF6F0;
+    text-align: center;
+    margin-top: 4px;
+  }
+  #s6-cta-wrap {
+    position: relative;
+    margin-top: 8px;
+  }
+  #s6-cta-btn {
+    background: linear-gradient(135deg, #F38A57 0%, #E87A48 100%);
+    color: #FFFFFF;
+    font-size: 42px;
+    font-weight: 800;
+    padding: 22px 64px;
+    border-radius: 999px;
+    box-shadow: 0 20px 50px rgba(232, 122, 72, 0.50), 0 0 0 6px rgba(255, 255, 255, 0.16);
+    letter-spacing: 0.4px;
+  }
+
+  /* ==================== PLAYFUL KINETIC CAPTIONS ==================== */
+  #caption-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+  }
+  .kcap {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 34px;
+    border-radius: 999px;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    box-shadow: 0 18px 40px rgba(17, 45, 52, 0.24);
+    white-space: nowrap;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .kcap-teal { background: #114B52; color: #FAF6F0; border: 2px solid rgba(250, 246, 240, 0.18); }
+  .kcap-coral { background: #E87A48; color: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.28); }
+  .kcap-amber { background: #F59E0B; color: #1E1912; border: 2px solid rgba(255, 255, 255, 0.40); }
+  .kcap-cream { background: #FFFFFF; color: #114B52; border: 2.5px solid #114B52; }
+  .kcap-word { display: inline-block; }
+
+  /* ==================== ANIMATED SVG CURSOR + RIPPLES ==================== */
+  #cursor-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+  }
+  #svg-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    transform-origin: 6px 4px;
+    filter: drop-shadow(0 8px 14px rgba(17, 35, 42, 0.38));
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .click-ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+  }
+  #whip-flash {
+    position: absolute;
+    inset: 0;
+    background: #FAF6F0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 55;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-cream"></div>
+  <div id="bg-dots"></div>
+
+  <!-- ==================== SCENE 1 ==================== -->
+  <div id="scene-1" class="scene">
+    <div id="s1-wrap">
+      <img id="s1-logo" src="./assets/logo_mark.png" alt="Sinal e Prazo" />
+      <div id="s1-title">Sinal e Prazo</div>
+      <div id="s1-sub">Suas encomendas sob controle, do sinal à entrega</div>
+    </div>
+
+    <!-- Floating Chaos Cards -->
+    <div id="chaos-1" class="chaos-card" style="left: 155px; top: 615px;">
+      <div class="chaos-icon" style="background: #E8F9EE;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.48 2 2 6.08 2 11.1c0 1.98.7 3.81 1.88 5.3L2.5 21.5l5.3-1.36A10.7 10.7 0 0 0 12 20.2c5.52 0 10-4.08 10-9.1S17.52 2 12 2z" fill="#22C55E"/>
+          <path d="M8.5 11.2h7M8.5 14h4.5" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>Pedido no WhatsApp</span>
+    </div>
+
+    <div id="chaos-2" class="chaos-card" style="left: 745px; top: 585px;">
+      <div class="chaos-icon" style="background: #E6F6F5;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <rect x="12" y="2.5" width="13.4" height="13.4" rx="3" transform="rotate(45 12 2.5)" fill="#14B8A6"/>
+          <path d="M8.5 12h7M12 8.5v7" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>Sinal no Pix</span>
+    </div>
+
+    <div id="chaos-3" class="chaos-card" style="left: 1265px; top: 622px;">
+      <div class="chaos-icon" style="background: #FFF2E6;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="3" width="14" height="18" rx="2.5" fill="#F59E0B"/>
+          <path d="M8 8h6M8 12h6M8 16h4" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16.5 14.5L21 10l1.5 1.5-4.5 4.5-2 .5.5-2z" fill="#114B52"/>
+        </svg>
+      </div>
+      <span>Prazo no caderno</span>
+    </div>
+
+    <div id="s1-coral-pill">Quanto falta receber?</div>
+  </div>
+
+  <!-- ==================== SCENE 2: PEDIDOS KANBAN ==================== -->
+  <div id="scene-2" class="scene">
+    <div id="s2-rig" class="browser-rig">
+      <div class="browser-window">
+        <div class="browser-bar">
+          <div class="mac-dot mac-r"></div>
+          <div class="mac-dot mac-y"></div>
+          <div class="mac-dot mac-g"></div>
+          <div class="browser-url">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" fill="#114B52"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#114B52" stroke-width="2.5"/></svg>
+            app.sinaleprazo.com.br/pedidos
+          </div>
+        </div>
+        <div id="s2-viewport" class="ui-viewport">
+          <img class="ui-plate" src="./assets/ui_pedidos_no_clinica.png" alt="Pedidos Kanban" />
+          <div id="s2-hl-vencido" class="ui-highlight"></div>
+          <div id="s2-hl-vencendo" class="ui-highlight"></div>
+          <div id="s2-hl-pendentes" class="ui-highlight"></div>
+          <div id="s2-hl-etapas" class="ui-highlight"></div>
+          <div id="s2-hl-tab-painel" class="ui-highlight"></div>
+          <img id="s2-card-clinica" src="./assets/card_clinica.png" alt="Clínica Vida Plena" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 3: PRODUZINDO ALERTS ==================== -->
+  <div id="scene-3" class="scene">
+    <div id="s3-vignette"></div>
+    <div id="s3-rig">
+      <div id="s3-card-frame">
+        <img id="s3-img" class="ui-plate" src="./assets/ui_produzindo.png" alt="Produzindo" />
+        <div id="s3-hl-mariana" class="ui-highlight"></div>
+        <div id="s3-hl-fernanda" class="ui-highlight"></div>
+        <div id="s3-hl-restante" class="ui-highlight"></div>
+        <!-- Animated Sparkle SVG near Mariana Costa -->
+        <svg id="s3-sparkle" width="60" height="60" viewBox="0 0 60 60" style="position:absolute; opacity:0; pointer-events:none; z-index:20;">
+          <path d="M30 4 L34 22 L52 26 L34 30 L30 48 L26 30 L8 26 L26 22 Z" fill="#F59E0B" stroke="#FFF" stroke-width="2"/>
+          <path d="M48 6 L50 13 L57 15 L50 17 L48 24 L46 17 L39 15 L46 13 Z" fill="#FBBF24"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="s3-caption-col">
+      <div id="s3-cap-1" class="kcap kcap-teal" style="position:relative;">
+        <span>Avisa</span>
+        <span style="background:#F59E0B; color:#1E1912; padding:4px 16px; border-radius:12px;">ANTES</span>
+        <span>de vencer!</span>
+      </div>
+      <div id="s3-cap-2" class="kcap kcap-cream" style="position:relative; border-radius:26px; padding:22px 34px;">
+        <span>Descubra</span>
+        <span style="position:relative; color:#E87A48;">
+          pelo sistema...
+          <svg id="s3-swoosh-svg" viewBox="0 0 260 22" style="position:absolute; left:-4px; bottom:-12px; width:calc(100% + 8px); height:20px; overflow:visible;">
+            <path id="s3-swoosh-path" d="M4 15 Q 75 3, 145 11 T 256 7" fill="none" stroke="#E87A48" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280"/>
+          </svg>
+        </span>
+      </div>
+      <div id="s3-cap-3" class="kcap kcap-coral" style="position:relative;">
+        <span>não pela cobrança da cliente!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 4: PAINEL FINANCEIRO ==================== -->
+  <div id="scene-4" class="scene">
+    <div id="s4-rig" class="browser-rig">
+      <div class="browser-window">
+        <div class="browser-bar">
+          <div class="mac-dot mac-r"></div>
+          <div class="mac-dot mac-y"></div>
+          <div class="mac-dot mac-g"></div>
+          <div class="browser-url">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" fill="#114B52"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#114B52" stroke-width="2.5"/></svg>
+            app.sinaleprazo.com.br/painel
+          </div>
+        </div>
+        <div id="s4-viewport" class="ui-viewport">
+          <img class="ui-plate" src="./assets/ui_painel.png" alt="Painel da loja" />
+          <!-- Rolling KPI Counter Overlays calibrated to exact top 4 KPI cards -->
+          <div id="s4-kpi-0" class="kpi-counter-box">
+            <div class="kpi-label">ENTROU HOJE</div>
+            <div id="s4-kpi-val-0" class="kpi-val" style="color:#162426;">R$ 0,00</div>
+            <div class="kpi-sub">6 recebimentos hoje</div>
+          </div>
+          <div id="s4-kpi-1" class="kpi-counter-box">
+            <div class="kpi-label">SAIU HOJE</div>
+            <div id="s4-kpi-val-1" class="kpi-val" style="color:#162426;">R$ 0,00</div>
+            <div class="kpi-sub">2 saídas hoje</div>
+          </div>
+          <div id="s4-kpi-2" class="kpi-counter-box">
+            <div class="kpi-label">SALDO DE HOJE</div>
+            <div id="s4-kpi-val-2" class="kpi-val" style="color:#16794C;">R$ 0,00</div>
+            <div class="kpi-sub">entrou hoje menos saiu hoje</div>
+          </div>
+          <div id="s4-kpi-3" class="kpi-counter-box">
+            <div class="kpi-label">A RECEBER DOS PEDIDOS</div>
+            <div id="s4-kpi-val-3" class="kpi-val" style="color:#162426;">R$ 0,00</div>
+            <div class="kpi-sub">4 pedidos com restante em aberto</div>
+          </div>
+          <!-- Bar chart elastic bottom-to-top reveal cover -->
+          <div id="s4-chart-mask-cover"></div>
+          <div id="s4-hl-bar" class="ui-highlight"></div>
+          <div id="s4-chart-tooltip">Dez: R$ 1.595,00</div>
+          <div id="s4-hl-tab-clientes" class="ui-highlight"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 5: CLIENTES & PERSONALIZAÇÃO ==================== -->
+  <div id="scene-5" class="scene">
+    <div id="s5-rig" class="browser-rig">
+      <div class="browser-window">
+        <div class="browser-bar">
+          <div class="mac-dot mac-r"></div>
+          <div class="mac-dot mac-y"></div>
+          <div class="mac-dot mac-g"></div>
+          <div class="browser-url">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" fill="#114B52"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#114B52" stroke-width="2.5"/></svg>
+            app.sinaleprazo.com.br/clientes
+          </div>
+        </div>
+        <div id="s5-viewport" class="ui-viewport">
+          <img class="ui-plate" src="./assets/ui_clientes.png" alt="Clientes" />
+          <div id="s5-hl-logo" class="ui-highlight"></div>
+          <div id="s5-orbit-ring">
+            <div id="s5-sw-0" class="swatch-dot" style="background:#8E2949;"></div>
+            <div id="s5-sw-1" class="swatch-dot" style="background:#114B52;"></div>
+            <div id="s5-sw-2" class="swatch-dot" style="background:#E87A48;"></div>
+          </div>
+          <div id="s5-hl-tab-clientes" class="ui-highlight"></div>
+          <div id="s5-hl-tab-compras" class="ui-highlight"></div>
+          <div id="s5-hl-tab-estoque" class="ui-highlight"></div>
+          <div id="s5-row-0" class="ui-highlight"></div>
+          <div id="s5-row-1" class="ui-highlight"></div>
+          <div id="s5-row-2" class="ui-highlight"></div>
+          <div id="s5-row-3" class="ui-highlight"></div>
+          <div id="s5-row-4" class="ui-highlight"></div>
+          <div id="s5-row-5" class="ui-highlight"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 6: 3D FLIP END CARD ==================== -->
+  <div id="scene-6" class="scene">
+    <div id="s6-radial-wipe"></div>
+    <div id="s6-grid"></div>
+    <div id="s6-content">
+      <img id="s6-logo" src="./assets/logo_mark.png" alt="Sinal e Prazo" />
+      <div id="s6-urgency">3 VAGAS DE LOJA FUNDADORA</div>
+      <div id="s6-pricing-row">
+        <div id="s6-card-1" class="price-card">
+          <div class="price-kicker">Implantação</div>
+          <div class="price-amount">R$ 197</div>
+        </div>
+        <div id="s6-card-2" class="price-card">
+          <div class="price-kicker">Mensalidade</div>
+          <div class="price-amount">R$ 67<span style="font-size:32px; color:#55676A;">/mês</span></div>
+        </div>
+      </div>
+      <div id="s6-anchor-wrap">
+        <span>Preço normal: R$ 497 + R$ 79/mês</span>
+        <svg id="s6-strike-svg" viewBox="0 0 560 44" preserveAspectRatio="none">
+          <path id="s6-strike-path" d="M 6 34 L 554 10" stroke="#E87A48" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="580" stroke-dashoffset="580"/>
+        </svg>
+      </div>
+      <div id="s6-question">Quer ver funcionando em 15 minutos, sem compromisso?</div>
+      <div id="s6-cta-wrap">
+        <div id="s6-cta-btn">sinaleprazo.com.br</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING KINETIC CAPTIONS (SAFE ZONES) ==================== -->
+  <div id="caption-layer">
+    <div id="cap-s2-1" class="kcap kcap-teal" style="left:50%; top:955px;">Tudo num quadro só!</div>
+    <div id="cap-s2-2" class="kcap kcap-coral" style="left:50%; top:955px;">Cliente, prazo, sinal e restante</div>
+    <div id="cap-s2-3" class="kcap kcap-teal" style="left:50%; top:955px;">Do seu jeito de produzir</div>
+
+    <div id="cap-s4-1" class="kcap kcap-teal" style="left:50%; top:955px;">Entrou, saiu e saldo do mês</div>
+    <div id="cap-s4-2" class="kcap kcap-amber" style="left:50%; top:955px;">A receber na hora</div>
+    <div id="cap-s4-3" class="kcap kcap-coral" style="left:50%; top:955px;">
+      <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
+        <rect x="5" y="4" width="16" height="20" rx="3" fill="#FFF" fill-opacity="0.92"/>
+        <path d="M9 10h8M9 14h8M9 18h5" stroke="#114B52" stroke-width="2" stroke-linecap="round"/>
+        <path id="s4-cross-line" d="M3 25 L25 3" stroke="#DC2626" stroke-width="4" stroke-linecap="round" stroke-dasharray="34" stroke-dashoffset="34"/>
+      </svg>
+      <span>Sem somar caderno!</span>
+    </div>
+
+    <div id="cap-s5-1" class="kcap kcap-coral" style="left:50%; top:955px;">Sua logo e suas cores</div>
+    <div id="cap-s5-2" class="kcap kcap-teal" style="left:50%; top:955px;">Clientes, compras e estoque no mesmo lugar!</div>
+  </div>
+
+  <div id="whip-flash"></div>
+
+  <!-- ==================== ANIMATED SVG CURSOR + RIPPLES ==================== -->
+  <div id="cursor-layer">
+    <div id="ripple-1" class="click-ripple"></div>
+    <div id="ripple-2" class="click-ripple"></div>
+    <div id="ripple-3" class="click-ripple"></div>
+    <svg id="svg-cursor" viewBox="0 0 48 48" fill="none">
+      <path d="M8 5 L8 39 L16.8 30.8 L23.5 43 L29 40.2 L22.2 28 L34.5 28 Z" fill="#FFFFFF" stroke="#112226" stroke-width="3.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+<script src="./animation.js"></script>
+</body>
+</html>

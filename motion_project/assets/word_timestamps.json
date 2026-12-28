@@ -1,0 +1,1655 @@
+{
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.92,
+      "text": "Se você trabalha com encomenda, conhece essa cena.",
+      "words": [
+        {
+          "word": "Se",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "word": "você",
+          "start": 0.22,
+          "end": 0.4
+        },
+        {
+          "word": "trabalha",
+          "start": 0.4,
+          "end": 0.84
+        },
+        {
+          "word": "com",
+          "start": 0.84,
+          "end": 1.0
+        },
+        {
+          "word": "encomenda,",
+          "start": 1.0,
+          "end": 1.64
+        },
+        {
+          "word": "conhece",
+          "start": 1.88,
+          "end": 2.36
+        },
+        {
+          "word": "essa",
+          "start": 2.36,
+          "end": 2.54
+        },
+        {
+          "word": "cena.",
+          "start": 2.54,
+          "end": 2.92
+        }
+      ]
+    },
+    {
+      "start": 3.36,
+      "end": 7.16,
+      "text": "Pedido no WhatsApp, sinal no PIX, prazo no caderno.",
+      "words": [
+        {
+          "word": "Pedido",
+          "start": 3.36,
+          "end": 3.76
+        },
+        {
+          "word": "no",
+          "start": 3.76,
+          "end": 3.88
+        },
+        {
+          "word": "WhatsApp,",
+          "start": 3.88,
+          "end": 4.28
+        },
+        {
+          "word": "sinal",
+          "start": 4.9,
+          "end": 5.12
+        },
+        {
+          "word": "no",
+          "start": 5.12,
+          "end": 5.28
+        },
+        {
+          "word": "PIX,",
+          "start": 5.28,
+          "end": 5.8
+        },
+        {
+          "word": "prazo",
+          "start": 6.02,
+          "end": 6.28
+        },
+        {
+          "word": "no",
+          "start": 6.28,
+          "end": 6.4
+        },
+        {
+          "word": "caderno.",
+          "start": 6.4,
+          "end": 7.16
+        }
+      ]
+    },
+    {
+      "start": 7.5,
+      "end": 10.32,
+      "text": "E no fim do mês, ninguém sabe quanto falta receber.",
+      "words": [
+        {
+          "word": "E",
+          "start": 7.5,
+          "end": 7.62
+        },
+        {
+          "word": "no",
+          "start": 7.62,
+          "end": 7.72
+        },
+        {
+          "word": "fim",
+          "start": 7.72,
+          "end": 7.9
+        },
+        {
+          "word": "do",
+          "start": 7.9,
+          "end": 8.0
+        },
+        {
+          "word": "mês,",
+          "start": 8.0,
+          "end": 8.24
+        },
+        {
+          "word": "ninguém",
+          "start": 8.42,
+          "end": 8.72
+        },
+        {
+          "word": "sabe",
+          "start": 8.72,
+          "end": 9.18
+        },
+        {
+          "word": "quanto",
+          "start": 9.18,
+          "end": 9.44
+        },
+        {
+          "word": "falta",
+          "start": 9.44,
+          "end": 9.82
+        },
+        {
+          "word": "receber.",
+          "start": 9.82,
+          "end": 10.32
+        }
+      ]
+    },
+    {
+      "start": 11.04,
+      "end": 14.0,
+      "text": "O sinal e prazo coloca tudo num quadro só.",
+      "words": [
+        {
+          "word": "O",
+          "start": 11.04,
+          "end": 11.34
+        },
+        {
+          "word": "sinal",
+          "start": 11.34,
+          "end": 11.76
+        },
+        {
+          "word": "e",
+          "start": 11.76,
+          "end": 11.92
+        },
+        {
+          "word": "prazo",
+          "start": 11.92,
+          "end": 12.36
+        },
+        {
+          "word": "coloca",
+          "start": 12.36,
+          "end": 12.68
+        },
+        {
+          "word": "tudo",
+          "start": 12.68,
+          "end": 13.12
+        },
+        {
+          "word": "num",
+          "start": 13.12,
+          "end": 13.34
+        },
+        {
+          "word": "quadro",
+          "start": 13.34,
+          "end": 13.74
+        },
+        {
+          "word": "só.",
+          "start": 13.74,
+          "end": 14.0
+        }
+      ]
+    },
+    {
+      "start": 14.46,
+      "end": 19.2,
+      "text": "Cada pedido mostra cliente, prazo, sinal pago e quanto ainda falta.",
+      "words": [
+        {
+          "word": "Cada",
+          "start": 14.46,
+          "end": 14.7
+        },
+        {
+          "word": "pedido",
+          "start": 14.7,
+          "end": 15.12
+        },
+        {
+          "word": "mostra",
+          "start": 15.12,
+          "end": 15.34
+        },
+        {
+          "word": "cliente,",
+          "start": 15.34,
+          "end": 16.28
+        },
+        {
+          "word": "prazo,",
+          "start": 16.44,
+          "end": 16.92
+        },
+        {
+          "word": "sinal",
+          "start": 17.06,
+          "end": 17.28
+        },
+        {
+          "word": "pago",
+          "start": 17.28,
+          "end": 17.88
+        },
+        {
+          "word": "e",
+          "start": 17.88,
+          "end": 18.18
+        },
+        {
+          "word": "quanto",
+          "start": 18.18,
+          "end": 18.48
+        },
+        {
+          "word": "ainda",
+          "start": 18.48,
+          "end": 18.72
+        },
+        {
+          "word": "falta.",
+          "start": 18.72,
+          "end": 19.2
+        }
+      ]
+    },
+    {
+      "start": 19.74,
+      "end": 23.04,
+      "text": "E as etapas do quadro são do seu jeito de produzir.",
+      "words": [
+        {
+          "word": "E",
+          "start": 19.74,
+          "end": 19.98
+        },
+        {
+          "word": "as",
+          "start": 19.98,
+          "end": 20.14
+        },
+        {
+          "word": "etapas",
+          "start": 20.14,
+          "end": 20.58
+        },
+        {
+          "word": "do",
+          "start": 20.58,
+          "end": 20.7
+        },
+        {
+          "word": "quadro",
+          "start": 20.7,
+          "end": 21.16
+        },
+        {
+          "word": "são",
+          "start": 21.16,
+          "end": 21.46
+        },
+        {
+          "word": "do",
+          "start": 21.46,
+          "end": 21.8
+        },
+        {
+          "word": "seu",
+          "start": 21.8,
+          "end": 22.02
+        },
+        {
+          "word": "jeito",
+          "start": 22.02,
+          "end": 22.34
+        },
+        {
+          "word": "de",
+          "start": 22.34,
+          "end": 22.54
+        },
+        {
+          "word": "produzir.",
+          "start": 22.54,
+          "end": 23.04
+        }
+      ]
+    },
+    {
+      "start": 23.5,
+      "end": 26.28,
+      "text": "Pedido vencendo aparece antes de vencer.",
+      "words": [
+        {
+          "word": "Pedido",
+          "start": 23.5,
+          "end": 23.9
+        },
+        {
+          "word": "vencendo",
+          "start": 23.9,
+          "end": 24.44
+        },
+        {
+          "word": "aparece",
+          "start": 24.44,
+          "end": 24.98
+        },
+        {
+          "word": "antes",
+          "start": 24.98,
+          "end": 25.68
+        },
+        {
+          "word": "de",
+          "start": 25.68,
+          "end": 25.9
+        },
+        {
+          "word": "vencer.",
+          "start": 25.9,
+          "end": 26.28
+        }
+      ]
+    },
+    {
+      "start": 26.28,
+      "end": 30.3,
+      "text": "E o que já venceu fica marcado, pra você descobrir pelo sistema,",
+      "words": [
+        {
+          "word": "E",
+          "start": 26.28,
+          "end": 26.82
+        },
+        {
+          "word": "o",
+          "start": 26.82,
+          "end": 26.92
+        },
+        {
+          "word": "que",
+          "start": 26.92,
+          "end": 27.0
+        },
+        {
+          "word": "já",
+          "start": 27.0,
+          "end": 27.2
+        },
+        {
+          "word": "venceu",
+          "start": 27.2,
+          "end": 27.62
+        },
+        {
+          "word": "fica",
+          "start": 27.62,
+          "end": 27.84
+        },
+        {
+          "word": "marcado,",
+          "start": 27.84,
+          "end": 28.5
+        },
+        {
+          "word": "pra",
+          "start": 28.62,
+          "end": 28.82
+        },
+        {
+          "word": "você",
+          "start": 28.82,
+          "end": 29.12
+        },
+        {
+          "word": "descobrir",
+          "start": 29.12,
+          "end": 29.54
+        },
+        {
+          "word": "pelo",
+          "start": 29.54,
+          "end": 29.78
+        },
+        {
+          "word": "sistema,",
+          "start": 29.78,
+          "end": 30.3
+        }
+      ]
+    },
+    {
+      "start": 30.64,
+      "end": 32.26,
+      "text": "não pela cobrança da cliente.",
+      "words": [
+        {
+          "word": "não",
+          "start": 30.64,
+          "end": 30.8
+        },
+        {
+          "word": "pela",
+          "start": 30.8,
+          "end": 31.02
+        },
+        {
+          "word": "cobrança",
+          "start": 31.02,
+          "end": 31.52
+        },
+        {
+          "word": "da",
+          "start": 31.52,
+          "end": 31.68
+        },
+        {
+          "word": "cliente.",
+          "start": 31.68,
+          "end": 32.26
+        }
+      ]
+    },
+    {
+      "start": 32.84,
+      "end": 37.3,
+      "text": "No painel, você vê quanto entrou, quanto saiu, o saldo do mês",
+      "words": [
+        {
+          "word": "No",
+          "start": 32.84,
+          "end": 33.04
+        },
+        {
+          "word": "painel,",
+          "start": 33.04,
+          "end": 33.56
+        },
+        {
+          "word": "você",
+          "start": 33.78,
+          "end": 34.0
+        },
+        {
+          "word": "vê",
+          "start": 34.0,
+          "end": 34.24
+        },
+        {
+          "word": "quanto",
+          "start": 34.24,
+          "end": 34.62
+        },
+        {
+          "word": "entrou,",
+          "start": 34.62,
+          "end": 35.16
+        },
+        {
+          "word": "quanto",
+          "start": 35.48,
+          "end": 35.56
+        },
+        {
+          "word": "saiu,",
+          "start": 35.56,
+          "end": 36.08
+        },
+        {
+          "word": "o",
+          "start": 36.42,
+          "end": 36.5
+        },
+        {
+          "word": "saldo",
+          "start": 36.5,
+          "end": 36.86
+        },
+        {
+          "word": "do",
+          "start": 36.86,
+          "end": 36.98
+        },
+        {
+          "word": "mês",
+          "start": 36.98,
+          "end": 37.3
+        }
+      ]
+    },
+    {
+      "start": 37.3,
+      "end": 40.0,
+      "text": "e quanto ainda tem pra receber dos pedidos.",
+      "words": [
+        {
+          "word": "e",
+          "start": 37.3,
+          "end": 37.88
+        },
+        {
+          "word": "quanto",
+          "start": 37.88,
+          "end": 38.22
+        },
+        {
+          "word": "ainda",
+          "start": 38.22,
+          "end": 38.44
+        },
+        {
+          "word": "tem",
+          "start": 38.44,
+          "end": 38.78
+        },
+        {
+          "word": "pra",
+          "start": 38.78,
+          "end": 38.92
+        },
+        {
+          "word": "receber",
+          "start": 38.92,
+          "end": 39.28
+        },
+        {
+          "word": "dos",
+          "start": 39.28,
+          "end": 39.54
+        },
+        {
+          "word": "pedidos.",
+          "start": 39.54,
+          "end": 40.0
+        }
+      ]
+    },
+    {
+      "start": 40.38,
+      "end": 41.84,
+      "text": "Sem somar caderno.",
+      "words": [
+        {
+          "word": "Sem",
+          "start": 40.38,
+          "end": 40.84
+        },
+        {
+          "word": "somar",
+          "start": 40.84,
+          "end": 41.28
+        },
+        {
+          "word": "caderno.",
+          "start": 41.28,
+          "end": 41.84
+        }
+      ]
+    },
+    {
+      "start": 42.38,
+      "end": 45.54,
+      "text": "A loja fica com a sua logo e as suas cores,",
+      "words": [
+        {
+          "word": "A",
+          "start": 42.38,
+          "end": 42.62
+        },
+        {
+          "word": "loja",
+          "start": 42.62,
+          "end": 43.0
+        },
+        {
+          "word": "fica",
+          "start": 43.0,
+          "end": 43.22
+        },
+        {
+          "word": "com",
+          "start": 43.22,
+          "end": 43.52
+        },
+        {
+          "word": "a",
+          "start": 43.52,
+          "end": 43.66
+        },
+        {
+          "word": "sua",
+          "start": 43.66,
+          "end": 43.86
+        },
+        {
+          "word": "logo",
+          "start": 43.86,
+          "end": 44.42
+        },
+        {
+          "word": "e",
+          "start": 44.42,
+          "end": 44.7
+        },
+        {
+          "word": "as",
+          "start": 44.7,
+          "end": 44.86
+        },
+        {
+          "word": "suas",
+          "start": 44.86,
+          "end": 44.96
+        },
+        {
+          "word": "cores,",
+          "start": 44.96,
+          "end": 45.54
+        }
+      ]
+    },
+    {
+      "start": 46.04,
+      "end": 49.4,
+      "text": "clientes, compras e estoque também ficam no mesmo lugar.",
+      "words": [
+        {
+          "word": "clientes,",
+          "start": 46.04,
+          "end": 46.8
+        },
+        {
+          "word": "compras",
+          "start": 46.96,
+          "end": 47.34
+        },
+        {
+          "word": "e",
+          "start": 47.34,
+          "end": 47.46
+        },
+        {
+          "word": "estoque",
+          "start": 47.46,
+          "end": 47.94
+        },
+        {
+          "word": "também",
+          "start": 47.94,
+          "end": 48.32
+        },
+        {
+          "word": "ficam",
+          "start": 48.32,
+          "end": 48.72
+        },
+        {
+          "word": "no",
+          "start": 48.72,
+          "end": 48.82
+        },
+        {
+          "word": "mesmo",
+          "start": 48.82,
+          "end": 49.02
+        },
+        {
+          "word": "lugar.",
+          "start": 49.02,
+          "end": 49.4
+        }
+      ]
+    },
+    {
+      "start": 50.02,
+      "end": 52.44,
+      "text": "São só três vagas de loja fundadora,",
+      "words": [
+        {
+          "word": "São",
+          "start": 50.02,
+          "end": 50.22
+        },
+        {
+          "word": "só",
+          "start": 50.22,
+          "end": 50.38
+        },
+        {
+          "word": "três",
+          "start": 50.38,
+          "end": 50.76
+        },
+        {
+          "word": "vagas",
+          "start": 50.76,
+          "end": 51.26
+        },
+        {
+          "word": "de",
+          "start": 51.26,
+          "end": 51.42
+        },
+        {
+          "word": "loja",
+          "start": 51.42,
+          "end": 51.82
+        },
+        {
+          "word": "fundadora,",
+          "start": 51.82,
+          "end": 52.44
+        }
+      ]
+    },
+    {
+      "start": 52.44,
+      "end": 57.78,
+      "text": "em plantação de R$ 197,00 e mensalidade de R$ 67,00.",
+      "words": [
+        {
+          "word": "em",
+          "start": 52.44,
+          "end": 53.02
+        },
+        {
+          "word": "plantação",
+          "start": 53.02,
+          "end": 53.5
+        },
+        {
+          "word": "de",
+          "start": 53.5,
+          "end": 53.72
+        },
+        {
+          "word": "R",
+          "start": 53.72,
+          "end": 54.28
+        },
+        {
+          "word": "$",
+          "start": 54.28,
+          "end": 54.76
+        },
+        {
+          "word": "197",
+          "start": 54.76,
+          "end": 54.76
+        },
+        {
+          "word": ",00",
+          "start": 54.76,
+          "end": 55.28
+        },
+        {
+          "word": "e",
+          "start": 55.28,
+          "end": 55.6
+        },
+        {
+          "word": "mensalidade",
+          "start": 55.6,
+          "end": 56.24
+        },
+        {
+          "word": "de",
+          "start": 56.24,
+          "end": 56.42
+        },
+        {
+          "word": "R",
+          "start": 56.42,
+          "end": 56.46
+        },
+        {
+          "word": "$",
+          "start": 56.46,
+          "end": 56.46
+        },
+        {
+          "word": "67",
+          "start": 56.46,
+          "end": 56.8
+        },
+        {
+          "word": ",00.",
+          "start": 56.8,
+          "end": 57.78
+        }
+      ]
+    },
+    {
+      "start": 57.78,
+      "end": 60.58,
+      "text": "Quer ver funcionando em 15 minutos, sem compromisso?",
+      "words": [
+        {
+          "word": "Quer",
+          "start": 57.78,
+          "end": 57.96
+        },
+        {
+          "word": "ver",
+          "start": 57.96,
+          "end": 58.1
+        },
+        {
+          "word": "funcionando",
+          "start": 58.1,
+          "end": 58.64
+        },
+        {
+          "word": "em",
+          "start": 58.64,
+          "end": 58.8
+        },
+        {
+          "word": "15",
+          "start": 58.8,
+          "end": 59.14
+        },
+        {
+          "word": "minutos,",
+          "start": 59.14,
+          "end": 59.6
+        },
+        {
+          "word": "sem",
+          "start": 59.78,
+          "end": 60.0
+        },
+        {
+          "word": "compromisso?",
+          "start": 60.0,
+          "end": 60.58
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Se",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "você",
+      "start": 0.22,
+      "end": 0.4
+    },
+    {
+      "word": "trabalha",
+      "start": 0.4,
+      "end": 0.84
+    },
+    {
+      "word": "com",
+      "start": 0.84,
+      "end": 1.0
+    },
+    {
+      "word": "encomenda,",
+      "start": 1.0,
+      "end": 1.64
+    },
+    {
+      "word": "conhece",
+      "start": 1.88,
+      "end": 2.36
+    },
+    {
+      "word": "essa",
+      "start": 2.36,
+      "end": 2.54
+    },
+    {
+      "word": "cena.",
+      "start": 2.54,
+      "end": 2.92
+    },
+    {
+      "word": "Pedido",
+      "start": 3.36,
+      "end": 3.76
+    },
+    {
+      "word": "no",
+      "start": 3.76,
+      "end": 3.88
+    },
+    {
+      "word": "WhatsApp,",
+      "start": 3.88,
+      "end": 4.28
+    },
+    {
+      "word": "sinal",
+      "start": 4.9,
+      "end": 5.12
+    },
+    {
+      "word": "no",
+      "start": 5.12,
+      "end": 5.28
+    },
+    {
+      "word": "PIX,",
+      "start": 5.28,
+      "end": 5.8
+    },
+    {
+      "word": "prazo",
+      "start": 6.02,
+      "end": 6.28
+    },
+    {
+      "word": "no",
+      "start": 6.28,
+      "end": 6.4
+    },
+    {
+      "word": "caderno.",
+      "start": 6.4,
+      "end": 7.16
+    },
+    {
+      "word": "E",
+      "start": 7.5,
+      "end": 7.62
+    },
+    {
+      "word": "no",
+      "start": 7.62,
+      "end": 7.72
+    },
+    {
+      "word": "fim",
+      "start": 7.72,
+      "end": 7.9
+    },
+    {
+      "word": "do",
+      "start": 7.9,
+      "end": 8.0
+    },
+    {
+      "word": "mês,",
+      "start": 8.0,
+      "end": 8.24
+    },
+    {
+      "word": "ninguém",
+      "start": 8.42,
+      "end": 8.72
+    },
+    {
+      "word": "sabe",
+      "start": 8.72,
+      "end": 9.18
+    },
+    {
+      "word": "quanto",
+      "start": 9.18,
+      "end": 9.44
+    },
+    {
+      "word": "falta",
+      "start": 9.44,
+      "end": 9.82
+    },
+    {
+      "word": "receber.",
+      "start": 9.82,
+      "end": 10.32
+    },
+    {
+      "word": "O",
+      "start": 11.04,
+      "end": 11.34
+    },
+    {
+      "word": "sinal",
+      "start": 11.34,
+      "end": 11.76
+    },
+    {
+      "word": "e",
+      "start": 11.76,
+      "end": 11.92
+    },
+    {
+      "word": "prazo",
+      "start": 11.92,
+      "end": 12.36
+    },
+    {
+      "word": "coloca",
+      "start": 12.36,
+      "end": 12.68
+    },
+    {
+      "word": "tudo",
+      "start": 12.68,
+      "end": 13.12
+    },
+    {
+      "word": "num",
+      "start": 13.12,
+      "end": 13.34
+    },
+    {
+      "word": "quadro",
+      "start": 13.34,
+      "end": 13.74
+    },
+    {
+      "word": "só.",
+      "start": 13.74,
+      "end": 14.0
+    },
+    {
+      "word": "Cada",
+      "start": 14.46,
+      "end": 14.7
+    },
+    {
+      "word": "pedido",
+      "start": 14.7,
+      "end": 15.12
+    },
+    {
+      "word": "mostra",
+      "start": 15.12,
+      "end": 15.34
+    },
+    {
+      "word": "cliente,",
+      "start": 15.34,
+      "end": 16.28
+    },
+    {
+      "word": "prazo,",
+      "start": 16.44,
+      "end": 16.92
+    },
+    {
+      "word": "sinal",
+      "start": 17.06,
+      "end": 17.28
+    },
+    {
+      "word": "pago",
+      "start": 17.28,
+      "end": 17.88
+    },
+    {
+      "word": "e",
+      "start": 17.88,
+      "end": 18.18
+    },
+    {
+      "word": "quanto",
+      "start": 18.18,
+      "end": 18.48
+    },
+    {
+      "word": "ainda",
+      "start": 18.48,
+      "end": 18.72
+    },
+    {
+      "word": "falta.",
+      "start": 18.72,
+      "end": 19.2
+    },
+    {
+      "word": "E",
+      "start": 19.74,
+      "end": 19.98
+    },
+    {
+      "word": "as",
+      "start": 19.98,
+      "end": 20.14
+    },
+    {
+      "word": "etapas",
+      "start": 20.14,
+      "end": 20.58
+    },
+    {
+      "word": "do",
+      "start": 20.58,
+      "end": 20.7
+    },
+    {
+      "word": "quadro",
+      "start": 20.7,
+      "end": 21.16
+    },
+    {
+      "word": "são",
+      "start": 21.16,
+      "end": 21.46
+    },
+    {
+      "word": "do",
+      "start": 21.46,
+      "end": 21.8
+    },
+    {
+      "word": "seu",
+      "start": 21.8,
+      "end": 22.02
+    },
+    {
+      "word": "jeito",
+      "start": 22.02,
+      "end": 22.34
+    },
+    {
+      "word": "de",
+      "start": 22.34,
+      "end": 22.54
+    },
+    {
+      "word": "produzir.",
+      "start": 22.54,
+      "end": 23.04
+    },
+    {
+      "word": "Pedido",
+      "start": 23.5,
+      "end": 23.9
+    },
+    {
+      "word": "vencendo",
+      "start": 23.9,
+      "end": 24.44
+    },
+    {
+      "word": "aparece",
+      "start": 24.44,
+      "end": 24.98
+    },
+    {
+      "word": "antes",
+      "start": 24.98,
+      "end": 25.68
+    },
+    {
+      "word": "de",
+      "start": 25.68,
+      "end": 25.9
+    },
+    {
+      "word": "vencer.",
+      "start": 25.9,
+      "end": 26.28
+    },
+    {
+      "word": "E",
+      "start": 26.28,
+      "end": 26.82
+    },
+    {
+      "word": "o",
+      "start": 26.82,
+      "end": 26.92
+    },
+    {
+      "word": "que",
+      "start": 26.92,
+      "end": 27.0
+    },
+    {
+      "word": "já",
+      "start": 27.0,
+      "end": 27.2
+    },
+    {
+      "word": "venceu",
+      "start": 27.2,
+      "end": 27.62
+    },
+    {
+      "word": "fica",
+      "start": 27.62,
+      "end": 27.84
+    },
+    {
+      "word": "marcado,",
+      "start": 27.84,
+      "end": 28.5
+    },
+    {
+      "word": "pra",
+      "start": 28.62,
+      "end": 28.82
+    },
+    {
+      "word": "você",
+      "start": 28.82,
+      "end": 29.12
+    },
+    {
+      "word": "descobrir",
+      "start": 29.12,
+      "end": 29.54
+    },
+    {
+      "word": "pelo",
+      "start": 29.54,
+      "end": 29.78
+    },
+    {
+      "word": "sistema,",
+      "start": 29.78,
+      "end": 30.3
+    },
+    {
+      "word": "não",
+      "start": 30.64,
+      "end": 30.8
+    },
+    {
+      "word": "pela",
+      "start": 30.8,
+      "end": 31.02
+    },
+    {
+      "word": "cobrança",
+      "start": 31.02,
+      "end": 31.52
+    },
+    {
+      "word": "da",
+      "start": 31.52,
+      "end": 31.68
+    },
+    {
+      "word": "cliente.",
+      "start": 31.68,
+      "end": 32.26
+    },
+    {
+      "word": "No",
+      "start": 32.84,
+      "end": 33.04
+    },
+    {
+      "word": "painel,",
+      "start": 33.04,
+      "end": 33.56
+    },
+    {
+      "word": "você",
+      "start": 33.78,
+      "end": 34.0
+    },
+    {
+      "word": "vê",
+      "start": 34.0,
+      "end": 34.24
+    },
+    {
+      "word": "quanto",
+      "start": 34.24,
+      "end": 34.62
+    },
+    {
+      "word": "entrou,",
+      "start": 34.62,
+      "end": 35.16
+    },
+    {
+      "word": "quanto",
+      "start": 35.48,
+      "end": 35.56
+    },
+    {
+      "word": "saiu,",
+      "start": 35.56,
+      "end": 36.08
+    },
+    {
+      "word": "o",
+      "start": 36.42,
+      "end": 36.5
+    },
+    {
+      "word": "saldo",
+      "start": 36.5,
+      "end": 36.86
+    },
+    {
+      "word": "do",
+      "start": 36.86,
+      "end": 36.98
+    },
+    {
+      "word": "mês",
+      "start": 36.98,
+      "end": 37.3
+    },
+    {
+      "word": "e",
+      "start": 37.3,
+      "end": 37.88
+    },
+    {
+      "word": "quanto",
+      "start": 37.88,
+      "end": 38.22
+    },
+    {
+      "word": "ainda",
+      "start": 38.22,
+      "end": 38.44
+    },
+    {
+      "word": "tem",
+      "start": 38.44,
+      "end": 38.78
+    },
+    {
+      "word": "pra",
+      "start": 38.78,
+      "end": 38.92
+    },
+    {
+      "word": "receber",
+      "start": 38.92,
+      "end": 39.28
+    },
+    {
+      "word": "dos",
+      "start": 39.28,
+      "end": 39.54
+    },
+    {
+      "word": "pedidos.",
+      "start": 39.54,
+      "end": 40.0
+    },
+    {
+      "word": "Sem",
+      "start": 40.38,
+      "end": 40.84
+    },
+    {
+      "word": "somar",
+      "start": 40.84,
+      "end": 41.28
+    },
+    {
+      "word": "caderno.",
+      "start": 41.28,
+      "end": 41.84
+    },
+    {
+      "word": "A",
+      "start": 42.38,
+      "end": 42.62
+    },
+    {
+      "word": "loja",
+      "start": 42.62,
+      "end": 43.0
+    },
+    {
+      "word": "fica",
+      "start": 43.0,
+      "end": 43.22
+    },
+    {
+      "word": "com",
+      "start": 43.22,
+      "end": 43.52
+    },
+    {
+      "word": "a",
+      "start": 43.52,
+      "end": 43.66
+    },
+    {
+      "word": "sua",
+      "start": 43.66,
+      "end": 43.86
+    },
+    {
+      "word": "logo",
+      "start": 43.86,
+      "end": 44.42
+    },
+    {
+      "word": "e",
+      "start": 44.42,
+      "end": 44.7
+    },
+    {
+      "word": "as",
+      "start": 44.7,
+      "end": 44.86
+    },
+    {
+      "word": "suas",
+      "start": 44.86,
+      "end": 44.96
+    },
+    {
+      "word": "cores,",
+      "start": 44.96,
+      "end": 45.54
+    },
+    {
+      "word": "clientes,",
+      "start": 46.04,
+      "end": 46.8
+    },
+    {
+      "word": "compras",
+      "start": 46.96,
+      "end": 47.34
+    },
+    {
+      "word": "e",
+      "start": 47.34,
+      "end": 47.46
+    },
+    {
+      "word": "estoque",
+      "start": 47.46,
+      "end": 47.94
+    },
+    {
+      "word": "também",
+      "start": 47.94,
+      "end": 48.32
+    },
+    {
+      "word": "ficam",
+      "start": 48.32,
+      "end": 48.72
+    },
+    {
+      "word": "no",
+      "start": 48.72,
+      "end": 48.82
+    },
+    {
+      "word": "mesmo",
+      "start": 48.82,
+      "end": 49.02
+    },
+    {
+      "word": "lugar.",
+      "start": 49.02,
+      "end": 49.4
+    },
+    {
+      "word": "São",
+      "start": 50.02,
+      "end": 50.22
+    },
+    {
+      "word": "só",
+      "start": 50.22,
+      "end": 50.38
+    },
+    {
+      "word": "três",
+      "start": 50.38,
+      "end": 50.76
+    },
+    {
+      "word": "vagas",
+      "start": 50.76,
+      "end": 51.26
+    },
+    {
+      "word": "de",
+      "start": 51.26,
+      "end": 51.42
+    },
+    {
+      "word": "loja",
+      "start": 51.42,
+      "end": 51.82
+    },
+    {
+      "word": "fundadora,",
+      "start": 51.82,
+      "end": 52.44
+    },
+    {
+      "word": "em",
+      "start": 52.44,
+      "end": 53.02
+    },
+    {
+      "word": "plantação",
+      "start": 53.02,
+      "end": 53.5
+    },
+    {
+      "word": "de",
+      "start": 53.5,
+      "end": 53.72
+    },
+    {
+      "word": "R",
+      "start": 53.72,
+      "end": 54.28
+    },
+    {
+      "word": "$",
+      "start": 54.28,
+      "end": 54.76
+    },
+    {
+      "word": "197",
+      "start": 54.76,
+      "end": 54.76
+    },
+    {
+      "word": ",00",
+      "start": 54.76,
+      "end": 55.28
+    },
+    {
+      "word": "e",
+      "start": 55.28,
+      "end": 55.6
+    },
+    {
+      "word": "mensalidade",
+      "start": 55.6,
+      "end": 56.24
+    },
+    {
+      "word": "de",
+      "start": 56.24,
+      "end": 56.42
+    },
+    {
+      "word": "R",
+      "start": 56.42,
+      "end": 56.46
+    },
+    {
+      "word": "$",
+      "start": 56.46,
+      "end": 56.46
+    },
+    {
+      "word": "67",
+      "start": 56.46,
+      "end": 56.8
+    },
+    {
+      "word": ",00.",
+      "start": 56.8,
+      "end": 57.78
+    },
+    {
+      "word": "Quer",
+      "start": 57.78,
+      "end": 57.96
+    },
+    {
+      "word": "ver",
+      "start": 57.96,
+      "end": 58.1
+    },
+    {
+      "word": "funcionando",
+      "start": 58.1,
+      "end": 58.64
+    },
+    {
+      "word": "em",
+      "start": 58.64,
+      "end": 58.8
+    },
+    {
+      "word": "15",
+      "start": 58.8,
+      "end": 59.14
+    },
+    {
+      "word": "minutos,",
+      "start": 59.14,
+      "end": 59.6
+    },
+    {
+      "word": "sem",
+      "start": 59.78,
+      "end": 60.0
+    },
+    {
+      "word": "compromisso?",
+      "start": 60.0,
+      "end": 60.58
+    }
+  ]
+}

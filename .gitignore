@@ -16,3 +16,4 @@ output/*.mp4
 # OS / Editor artifacts
 .DS_Store
 *.log
+motion_project/node_modules/
