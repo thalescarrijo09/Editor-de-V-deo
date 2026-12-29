@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Sinal e Prazo — Série Na Prática (9:16 60fps)</title>
+<style>
+  @font-face {
+    font-family: "Montserrat";
+    src: url("assets/Montserrat-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Montserrat";
+    src: url("assets/Montserrat-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #FAF6F0;
+    font-family: "Montserrat", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #FAF6F0;
+  }
+
+  #bg-dots {
+    position: absolute;
+    inset: -120px;
+    background-image: radial-gradient(rgba(17, 75, 82, 0.13) 2.2px, transparent 2.2px);
+    background-size: 38px 38px;
+    pointer-events: none;
+  }
+  #bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 16%, rgba(232, 122, 72, 0.15), transparent 46%),
+      radial-gradient(circle at 84% 78%, rgba(17, 75, 82, 0.13), transparent 50%);
+    pointer-events: none;
+  }
+
+  /* ==================== TOP HEADER (SAFE ZONE y=184..368) ==================== */
+  #top-header {
+    position: absolute;
+    top: 184px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    z-index: 25;
+  }
+  #badge-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  #ep-badge {
+    padding: 11px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #E87A48 0%, #D96231 100%);
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    box-shadow: 0 12px 28px rgba(232, 122, 72, 0.36);
+  }
+  #tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: #114B52;
+    color: #F6C553;
+    font-size: 23px;
+    font-weight: 800;
+    box-shadow: 0 12px 26px rgba(17, 75, 82, 0.28);
+    opacity: 0;
+  }
+  #headline-box {
+    position: relative;
+    width: 960px;
+    height: 118px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .headline-txt {
+    position: absolute;
+    font-size: 52px;
+    font-weight: 800;
+    color: #114B52;
+    letter-spacing: -1.4px;
+    line-height: 1.12;
+    text-align: center;
+    max-width: 940px;
+    opacity: 0;
+  }
+
+  /* ==================== 2.5D FLOATING BROWSER STAGE (SAFE BAND y=384..1358) ==================== */
+  .stage-3d {
+    position: absolute;
+    inset: 0;
+    perspective: 1600px;
+    perspective-origin: 50% 48%;
+  }
+
+  .browser-frame {
+    position: absolute;
+    left: 50%;
+    background: #F4F6FA;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow:
+      0 40px 84px rgba(17, 75, 82, 0.24),
+      0 14px 28px rgba(0, 0, 0, 0.10),
+      0 0 0 2px rgba(17, 75, 82, 0.10);
+    transform-style: preserve-3d;
+    will-change: transform;
+    display: none;
+  }
+  .browser-bar {
+    height: 42px;
+    background: linear-gradient(180deg, #F8FAFC 0%, #EDF1F6 100%);
+    border-bottom: 1.5px solid #DFE5EE;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 9px;
+  }
+  .dot-r { width: 12px; height: 12px; border-radius: 50%; background: #FF5F56; }
+  .dot-y { width: 12px; height: 12px; border-radius: 50%; background: #FFBD2E; }
+  .dot-g { width: 12px; height: 12px; border-radius: 50%; background: #27C93F; }
+  .url-pill {
+    margin-left: 14px;
+    padding: 4px 16px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .url-lock {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #114B52;
+    display: inline-block;
+  }
+
+  .ui-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #F4F6FA;
+  }
+  .ui-plate {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ui-highlight {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 12px;
+    opacity: 0;
+    z-index: 12;
+  }
+
+  /* Interactive overlays inside viewports */
+  .live-field {
+    position: absolute;
+    background: #FFFFFF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #111827;
+    opacity: 0;
+    z-index: 18;
+  }
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 16px;
+    background: #2563EB;
+    margin-left: 2px;
+  }
+
+  .drag-card {
+    position: absolute;
+    transform-origin: center;
+    pointer-events: none;
+    border-radius: 12px;
+    z-index: 16;
+    display: none;
+  }
+
+  /* Animated green toggle switch for ep4_s1 */
+  #ep4-toggle-ui {
+    position: absolute;
+    border-radius: 999px;
+    background: #CBD5E1;
+    display: none;
+    align-items: center;
+    padding: 3px;
+    z-index: 18;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.18);
+  }
+  #ep4-toggle-knob {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+  }
+
+  /* Pixel-calibrated KPI counters for ep4_s2 */
+  .kpi-counter {
+    position: absolute;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+    padding-left: 2px;
+    z-index: 16;
+    opacity: 0;
+  }
+
+  /* Sparkle accent (ep2 & ep5) */
+  .sparkle-svg {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 22;
+  }
+
+  /* Floating toast inside app window */
+  .app-toast {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #15803D;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+    box-shadow: 0 12px 26px rgba(21, 128, 61, 0.36);
+    opacity: 0;
+    z-index: 22;
+  }
+
+  /* Floating callout strip below browser frame (stage chips for ep3, equation chip for ep6, etc.) */
+  #sub-strip {
+    position: absolute;
+    top: 1185px;
+    left: 44px;
+    width: 992px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    z-index: 26;
+    opacity: 0;
+  }
+  .stage-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 2.5px solid rgba(17, 75, 82, 0.14);
+    color: #1E3A40;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(17, 75, 82, 0.10);
+  }
+  .stage-chip .num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(17, 75, 82, 0.12);
+    color: #114B52;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage-chip.active {
+    background: #114B52;
+    border-color: #114B52;
+    color: #FFFFFF;
+    box-shadow: 0 14px 32px rgba(17, 75, 82, 0.34);
+  }
+  .stage-chip.active .num {
+    background: #E87A48;
+    color: #FFFFFF;
+  }
+
+  .eq-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 32px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border: 2.5px solid rgba(17, 75, 82, 0.16);
+    box-shadow: 0 16px 36px rgba(17, 75, 82, 0.16);
+    font-size: 26px;
+    font-weight: 800;
+    color: #114B52;
+  }
+
+  /* ==================== PLAYFUL KINETIC CAPTIONS (SAFE ZONE y=1392) ==================== */
+  #cap-slot {
+    position: absolute;
+    top: 1392px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 35;
+  }
+  .cap-pill {
+    position: absolute;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 42px;
+    border-radius: 999px;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    box-shadow: 0 20px 44px rgba(17, 45, 50, 0.25);
+    text-align: center;
+    max-width: 960px;
+    line-height: 1.22;
+    opacity: 0;
+  }
+  .cap-teal { background: #114B52; color: #FFFFFF; }
+  .cap-coral { background: #E87A48; color: #FFFFFF; }
+  .hl-gold { color: #F6C553; }
+  .hl-red-badge {
+    background: #DC2626;
+    color: #FFFFFF;
+    padding: 3px 16px;
+    border-radius: 12px;
+    margin: 0 6px;
+  }
+  .swoosh-wrap {
+    position: relative;
+    display: inline-block;
+    color: #F6C553;
+  }
+  .swoosh-svg {
+    position: absolute;
+    left: -4px;
+    bottom: -9px;
+    width: calc(100% + 8px);
+    height: 13px;
+    overflow: visible;
+  }
+
+  /* ==================== PERSISTENT BRAND FOOTER (SAFE ZONE y=1566) ==================== */
+  #brand-footer {
+    position: absolute;
+    top: 1566px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 30;
+  }
+  #footer-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    box-shadow: 0 6px 14px rgba(17, 75, 82, 0.18);
+  }
+  #footer-text {
+    font-size: 27px;
+    font-weight: 800;
+    color: #114B52;
+    letter-spacing: -0.3px;
+  }
+  #footer-text span {
+    color: #E87A48;
+    margin: 0 8px;
+  }
+
+  /* ==================== ANIMATED SVG CURSOR & CLICK RIPPLES ==================== */
+  #cursor-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+  }
+  #svg-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58px;
+    height: 58px;
+    transform-origin: 8px 6px;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.30));
+    opacity: 0;
+  }
+  .ripple-ring {
+    position: absolute;
+    width: 92px;
+    height: 92px;
+    margin-left: -46px;
+    margin-top: -46px;
+    border-radius: 50%;
+    border: 5px solid #E87A48;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-dots"></div>
+  <div id="bg-glow"></div>
+
+  <div id="top-header">
+    <div id="badge-row">
+      <div id="ep-badge">NA PRÁTICA</div>
+      <div id="tag-badge"></div>
+    </div>
+    <div id="headline-box">
+      <div id="hl-1" class="headline-txt"></div>
+      <div id="hl-2" class="headline-txt"></div>
+      <div id="hl-3" class="headline-txt"></div>
+    </div>
+  </div>
+
+  <div class="stage-3d">
+    <!-- ACT 1 BROWSER -->
+    <div id="b1-frame" class="browser-frame">
+      <div class="browser-bar">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+        <div id="b1-url" class="url-pill"><span class="url-lock"></span>app.sinaleprazo.com.br</div>
+      </div>
+      <div id="b1-vp" class="ui-viewport">
+        <img id="b1-img" class="ui-plate" alt="Act 1" />
+        <div id="b1-hl0" class="ui-highlight"></div>
+        <div id="b1-hl1" class="ui-highlight"></div>
+        <div id="b1-hl2" class="ui-highlight"></div>
+        <!-- Live typing fields for ep2_s1 -->
+        <div id="ep2-f-total" class="live-field"><span id="ep2-t-total"></span><span id="ep2-c-total" class="caret"></span></div>
+        <div id="ep2-f-sinal" class="live-field"><span id="ep2-t-sinal"></span><span id="ep2-c-sinal" class="caret"></span></div>
+        <div id="ep2-f-prazo" class="live-field"><span id="ep2-t-prazo"></span><span id="ep2-c-prazo" class="caret"></span></div>
+        <!-- Dragged Kanban card for ep3_s1 -->
+        <img id="ep3-drag" class="drag-card" src="assets/ep3_card_clinica.png" alt="Clínica Sorriso" />
+        <!-- Animated green toggle switch for ep4_s1 -->
+        <div id="ep4-toggle-ui"><div id="ep4-toggle-knob"></div></div>
+      </div>
+    </div>
+
+    <!-- ACT 2 BROWSER -->
+    <div id="b2-frame" class="browser-frame">
+      <div class="browser-bar">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+        <div id="b2-url" class="url-pill"><span class="url-lock"></span>app.sinaleprazo.com.br</div>
+      </div>
+      <div id="b2-vp" class="ui-viewport">
+        <img id="b2-img" class="ui-plate" alt="Act 2" />
+        <div id="b2-hl0" class="ui-highlight"></div>
+        <div id="b2-hl1" class="ui-highlight"></div>
+        <div id="b2-hl2" class="ui-highlight"></div>
+        <div id="b2-hl3" class="ui-highlight"></div>
+        <!-- Rolling BRL counters for ep4_s2 -->
+        <div id="ep4-k-rec" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+        <div id="ep4-k-rmes" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+        <div id="ep4-k-cmes" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+        <div id="ep4-k-lmes" class="kpi-counter" style="color:#156E3D;">R$ 0,00</div>
+        <div id="ep4-k-saldo" class="kpi-counter" style="color:#1F2937;">R$ 0,00</div>
+        <div id="b2-toast" class="app-toast"></div>
+        <svg id="b2-sparkle" class="sparkle-svg" viewBox="0 0 48 48" fill="none">
+          <path d="M24 2L28.5 19.5L46 24L28.5 28.5L24 46L19.5 28.5L2 24L19.5 19.5L24 2Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ACT 3 BROWSER -->
+    <div id="b3-frame" class="browser-frame">
+      <div class="browser-bar">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+        <div id="b3-url" class="url-pill"><span class="url-lock"></span>app.sinaleprazo.com.br</div>
+      </div>
+      <div id="b3-vp" class="ui-viewport">
+        <img id="b3-img" class="ui-plate" alt="Act 3" />
+        <div id="b3-hl0" class="ui-highlight"></div>
+        <div id="b3-hl1" class="ui-highlight"></div>
+        <div id="b3-hl2" class="ui-highlight"></div>
+        <div id="b3-toast" class="app-toast"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTIONAL FLOATING SUB-STRIP (stage chips in ep3, equation chip in ep6, etc.) -->
+  <div id="sub-strip"></div>
+
+  <!-- PLAYFUL KINETIC CAPTIONS -->
+  <div id="cap-slot">
+    <div id="cap-1" class="cap-pill cap-teal"></div>
+    <div id="cap-2" class="cap-pill cap-coral"></div>
+    <div id="cap-3" class="cap-pill cap-teal"></div>
+  </div>
+
+  <!-- PERSISTENT BRAND FOOTER -->
+  <div id="brand-footer">
+    <img id="footer-logo" src="assets/logo_mark.png" alt="Sinal e Prazo" />
+    <div id="footer-text">Sinal e Prazo<span>•</span>sinaleprazo.com.br/falar</div>
+  </div>
+
+  <!-- ANIMATED SVG CURSOR LAYER -->
+  <div id="cursor-layer">
+    <div id="ripple-1" class="ripple-ring"></div>
+    <div id="ripple-2" class="ripple-ring"></div>
+    <div id="ripple-3" class="ripple-ring"></div>
+    <svg id="svg-cursor" viewBox="0 0 36 36" fill="none">
+      <path d="M6.5 4.2L29.5 18.8L18.4 20.6L13.1 30.8L6.5 4.2Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<script src="animation.js"></script>
+</body>
+</html>
