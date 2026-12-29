@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Sinal e Prazo — Na Prática 1/6: Cadastrar um cliente (9:16 60fps)</title>
+<style>
+  @font-face {
+    font-family: "Montserrat";
+    src: url("assets/Montserrat-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Montserrat";
+    src: url("assets/Montserrat-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #FAF6F0;
+    font-family: "Montserrat", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #FAF6F0;
+  }
+
+  #bg-dots {
+    position: absolute;
+    inset: -120px;
+    background-image: radial-gradient(rgba(17, 75, 82, 0.13) 2.2px, transparent 2.2px);
+    background-size: 38px 38px;
+    pointer-events: none;
+  }
+  #bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 16%, rgba(232, 122, 72, 0.15), transparent 46%),
+      radial-gradient(circle at 84% 78%, rgba(17, 75, 82, 0.13), transparent 50%);
+    pointer-events: none;
+  }
+
+  /* ==================== TOP HEADER (SAFE ZONE y >= 195px) ==================== */
+  #top-header {
+    position: absolute;
+    top: 192px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    z-index: 25;
+  }
+  #badge-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  #ep-badge {
+    padding: 11px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #E87A48 0%, #D96231 100%);
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    box-shadow: 0 12px 28px rgba(232, 122, 72, 0.36);
+  }
+  #timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: #114B52;
+    color: #F6C553;
+    font-size: 24px;
+    font-weight: 800;
+    box-shadow: 0 12px 26px rgba(17, 75, 82, 0.28);
+    opacity: 0;
+  }
+  #headline-box {
+    position: relative;
+    width: 960px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .headline-txt {
+    position: absolute;
+    font-size: 62px;
+    font-weight: 800;
+    color: #114B52;
+    letter-spacing: -1.6px;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  /* ==================== 2.5D FLOATING BROWSER STAGE ==================== */
+  .stage-3d {
+    position: absolute;
+    inset: 0;
+    perspective: 1600px;
+    perspective-origin: 50% 48%;
+  }
+
+  .browser-frame {
+    position: absolute;
+    left: 50%;
+    background: #F4F6FA;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow:
+      0 42px 88px rgba(17, 75, 82, 0.24),
+      0 14px 28px rgba(0, 0, 0, 0.10),
+      0 0 0 2px rgba(17, 75, 82, 0.10);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .browser-bar {
+    height: 44px;
+    background: linear-gradient(180deg, #F8FAFC 0%, #EDF1F6 100%);
+    border-bottom: 1.5px solid #DFE5EE;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 9px;
+  }
+  .dot-r { width: 13px; height: 13px; border-radius: 50%; background: #FF5F56; }
+  .dot-y { width: 13px; height: 13px; border-radius: 50%; background: #FFBD2E; }
+  .dot-g { width: 13px; height: 13px; border-radius: 50%; background: #27C93F; }
+  .url-pill {
+    margin-left: 14px;
+    padding: 5px 18px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .url-lock {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #114B52;
+    display: inline-block;
+  }
+
+  .ui-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #F4F6FA;
+  }
+  .ui-plate {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ui-highlight {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 14px;
+    opacity: 0;
+    z-index: 12;
+  }
+
+  /* ==================== ACTS 1 & 2 BROWSER (CLIENTES + LIVE MODAL) ==================== */
+  #b1-frame {
+    width: 720px;
+    top: 364px;
+    margin-left: -360px;
+  }
+  #b1-dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    opacity: 0;
+    z-index: 16;
+    pointer-events: none;
+  }
+  #b1-modal-wrap {
+    position: absolute;
+    z-index: 20;
+    transform-origin: center;
+    opacity: 0;
+    border-radius: 18px;
+    box-shadow: 0 32px 68px rgba(0, 0, 0, 0.36);
+  }
+  #b1-modal-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+  }
+  .live-field {
+    position: absolute;
+    background: #FFFFFF;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #111827;
+    opacity: 0;
+    z-index: 22;
+  }
+  .caret {
+    display: inline-block;
+    width: 2.2px;
+    height: 19px;
+    background: #114B52;
+    margin-left: 2px;
+    vertical-align: middle;
+  }
+  #modal-hl-salvar {
+    position: absolute;
+    border-radius: 9px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 24;
+  }
+
+  /* ==================== ACT 3 BROWSER (RACK-ZOOM LISTA + HISTÓRICO) ==================== */
+  #b3-frame {
+    width: 944px;
+    top: 472px;
+    margin-left: -472px;
+    display: none;
+  }
+  #s3-toast {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #15803D;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow: 0 12px 28px rgba(21, 128, 61, 0.38);
+    opacity: 0;
+    z-index: 22;
+  }
+  #s3-callout {
+    position: absolute;
+    padding: 12px 22px;
+    border-radius: 16px;
+    background: #114B52;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow: 0 16px 34px rgba(17, 75, 82, 0.38);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    z-index: 24;
+  }
+  #s3-callout .dot-ok {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #4ADE80;
+    display: inline-block;
+  }
+
+  /* ==================== PLAYFUL KINETIC CAPTIONS (SAFE ZONE) ==================== */
+  #cap-slot {
+    position: absolute;
+    top: 1404px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 35;
+  }
+  .cap-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px 44px;
+    border-radius: 999px;
+    font-size: 37px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    box-shadow: 0 20px 44px rgba(17, 45, 50, 0.25);
+    text-align: center;
+    max-width: 960px;
+    line-height: 1.2;
+    opacity: 0;
+  }
+  .cap-teal { background: #114B52; color: #FFFFFF; }
+  .cap-coral { background: #E87A48; color: #FFFFFF; }
+  .hl-gold { color: #F6C553; }
+  .swoosh-wrap {
+    position: relative;
+    display: inline-block;
+    color: #F6C553;
+  }
+  .swoosh-svg {
+    position: absolute;
+    left: -4px;
+    bottom: -10px;
+    width: calc(100% + 8px);
+    height: 14px;
+    overflow: visible;
+  }
+
+  /* ==================== PERSISTENT BRAND FOOTER (SAFE ZONE y=1565) ==================== */
+  #brand-footer {
+    position: absolute;
+    top: 1558px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 30;
+  }
+  #footer-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    box-shadow: 0 6px 14px rgba(17, 75, 82, 0.18);
+  }
+  #footer-text {
+    font-size: 27px;
+    font-weight: 800;
+    color: #114B52;
+    letter-spacing: -0.3px;
+  }
+  #footer-text span {
+    color: #E87A48;
+    margin: 0 8px;
+  }
+
+  /* ==================== ANIMATED SVG CURSOR & CLICK RIPPLES ==================== */
+  #cursor-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+  }
+  #svg-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58px;
+    height: 58px;
+    transform-origin: 8px 6px;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.30));
+    opacity: 0;
+  }
+  .ripple-ring {
+    position: absolute;
+    width: 92px;
+    height: 92px;
+    margin-left: -46px;
+    margin-top: -46px;
+    border-radius: 50%;
+    border: 5px solid #E87A48;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-dots"></div>
+  <div id="bg-glow"></div>
+
+  <!-- TOP HEADER -->
+  <div id="top-header">
+    <div id="badge-row">
+      <div id="ep-badge">NA PRÁTICA 1/6</div>
+      <div id="timer-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="13" r="8" stroke="#F6C553" stroke-width="2.5"/>
+          <path d="M12 9v4l2.8 1.8M9 2h6" stroke="#F6C553" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        15s
+      </div>
+    </div>
+    <div id="headline-box">
+      <div id="hl-1" class="headline-txt">Cadastrar um cliente</div>
+      <div id="hl-2" class="headline-txt">Nome e WhatsApp</div>
+      <div id="hl-3" class="headline-txt">Pronto, está na lista</div>
+    </div>
+  </div>
+
+  <!-- 2.5D FLOATING BROWSER STAGE -->
+  <div class="stage-3d">
+    <!-- ACTS 1 & 2: Clientes list + Live Spring-Open Modal -->
+    <div id="b1-frame" class="browser-frame">
+      <div class="browser-bar">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+        <div class="url-pill"><span class="url-lock"></span>app.sinaleprazo.com.br/clientes</div>
+      </div>
+      <div id="b1-vp" class="ui-viewport">
+        <img id="b1-img" class="ui-plate" src="assets/ui_s1_clientes.png" alt="Clientes" />
+        <div id="s1-hl-carlos" class="ui-highlight"></div>
+        <div id="s1-hl-clinica" class="ui-highlight"></div>
+        <div id="b1-dim"></div>
+
+        <!-- Isolated RGBA Modal that genuinely springs open & types live -->
+        <div id="b1-modal-wrap">
+          <img id="b1-modal-img" src="assets/modal_novo_cliente.png" alt="Novo cliente" />
+          <div id="field-nome" class="live-field"><span id="txt-nome"></span><span id="caret-nome" class="caret"></span></div>
+          <div id="field-whats" class="live-field"><span id="txt-whats"></span><span id="caret-whats" class="caret"></span></div>
+          <div id="modal-hl-salvar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 3: Snappy Rack-Zoom into Client List + Histórico Button -->
+    <div id="b3-frame" class="browser-frame">
+      <div class="browser-bar">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+        <div class="url-pill"><span class="url-lock"></span>app.sinaleprazo.com.br/clientes</div>
+      </div>
+      <div id="b3-vp" class="ui-viewport">
+        <img id="b3-img" class="ui-plate" src="assets/ui_s3_lista_clean.png" alt="Lista de clientes" />
+        <div id="s3-hl-clinica" class="ui-highlight"></div>
+        <div id="s3-hl-hist1" class="ui-highlight"></div>
+        <div id="s3-hl-hist2" class="ui-highlight"></div>
+        <div id="s3-toast">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Cliente salvo na lista!
+        </div>
+        <div id="s3-callout"><span class="dot-ok"></span>1 pedido · R$ 15.200,00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYFUL KINETIC CAPTIONS -->
+  <div id="cap-slot">
+    <div id="cap-1" class="cap-pill cap-teal">Cliente novo em&nbsp;<span class="hl-gold">15 segundos</span></div>
+    <div id="cap-2" class="cap-pill cap-coral">Só o essencial, sem formulário gigante</div>
+    <div id="cap-3" class="cap-pill cap-teal">
+      Com&nbsp;<span class="swoosh-wrap">histórico de pedidos
+        <svg class="swoosh-svg" viewBox="0 0 360 16" fill="none" preserveAspectRatio="none">
+          <path id="cap3-swoosh" d="M4 11 C 95 2, 265 2, 356 10" stroke="#E87A48" stroke-width="6.5" stroke-linecap="round"/>
+        </svg>
+      </span>&nbsp;do lado
+    </div>
+  </div>
+
+  <!-- PERSISTENT BRAND FOOTER -->
+  <div id="brand-footer">
+    <img id="footer-logo" src="assets/logo_mark.png" alt="Sinal e Prazo" />
+    <div id="footer-text">Sinal e Prazo<span>•</span>sinaleprazo.com.br/falar</div>
+  </div>
+
+  <!-- ANIMATED SVG CURSOR LAYER -->
+  <div id="cursor-layer">
+    <div id="ripple-1" class="ripple-ring"></div>
+    <div id="ripple-2" class="ripple-ring"></div>
+    <div id="ripple-3" class="ripple-ring"></div>
+    <svg id="svg-cursor" viewBox="0 0 36 36" fill="none">
+      <path d="M6.5 4.2L29.5 18.8L18.4 20.6L13.1 30.8L6.5 4.2Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<script src="animation.js"></script>
+</body>
+</html>

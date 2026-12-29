@@ -18,3 +18,4 @@ output/*.mp4
 *.log
 motion_project/node_modules/
 motion_project_9x16/node_modules
+motion_project_cadastrar_9x16/node_modules

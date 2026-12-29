@@ -1,0 +1,238 @@
+{
+  "duration": 7.9786875,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.34,
+      "text": "Cadastrar um cliente leva 15 segundos.",
+      "words": [
+        {
+          "word": "Cadastrar",
+          "start": 0.0,
+          "end": 0.46
+        },
+        {
+          "word": "um",
+          "start": 0.46,
+          "end": 0.54
+        },
+        {
+          "word": "cliente",
+          "start": 0.54,
+          "end": 1.06
+        },
+        {
+          "word": "leva",
+          "start": 1.06,
+          "end": 1.32
+        },
+        {
+          "word": "15",
+          "start": 1.32,
+          "end": 1.82
+        },
+        {
+          "word": "segundos.",
+          "start": 1.82,
+          "end": 2.34
+        }
+      ]
+    },
+    {
+      "start": 2.78,
+      "end": 4.32,
+      "text": "Nome, WhatsApp e pronto.",
+      "words": [
+        {
+          "word": "Nome,",
+          "start": 2.78,
+          "end": 3.18
+        },
+        {
+          "word": "WhatsApp",
+          "start": 3.32,
+          "end": 3.66
+        },
+        {
+          "word": "e",
+          "start": 3.66,
+          "end": 4.12
+        },
+        {
+          "word": "pronto.",
+          "start": 4.12,
+          "end": 4.32
+        }
+      ]
+    },
+    {
+      "start": 4.76,
+      "end": 7.72,
+      "text": "Ele entra na lista com o histórico de pedidos do lado.",
+      "words": [
+        {
+          "word": "Ele",
+          "start": 4.76,
+          "end": 4.86
+        },
+        {
+          "word": "entra",
+          "start": 4.86,
+          "end": 5.08
+        },
+        {
+          "word": "na",
+          "start": 5.08,
+          "end": 5.24
+        },
+        {
+          "word": "lista",
+          "start": 5.24,
+          "end": 5.66
+        },
+        {
+          "word": "com",
+          "start": 5.66,
+          "end": 6.28
+        },
+        {
+          "word": "o",
+          "start": 6.28,
+          "end": 6.36
+        },
+        {
+          "word": "histórico",
+          "start": 6.36,
+          "end": 6.74
+        },
+        {
+          "word": "de",
+          "start": 6.74,
+          "end": 6.88
+        },
+        {
+          "word": "pedidos",
+          "start": 6.88,
+          "end": 7.32
+        },
+        {
+          "word": "do",
+          "start": 7.32,
+          "end": 7.46
+        },
+        {
+          "word": "lado.",
+          "start": 7.46,
+          "end": 7.72
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Cadastrar",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": "um",
+      "start": 0.46,
+      "end": 0.54
+    },
+    {
+      "word": "cliente",
+      "start": 0.54,
+      "end": 1.06
+    },
+    {
+      "word": "leva",
+      "start": 1.06,
+      "end": 1.32
+    },
+    {
+      "word": "15",
+      "start": 1.32,
+      "end": 1.82
+    },
+    {
+      "word": "segundos.",
+      "start": 1.82,
+      "end": 2.34
+    },
+    {
+      "word": "Nome,",
+      "start": 2.78,
+      "end": 3.18
+    },
+    {
+      "word": "WhatsApp",
+      "start": 3.32,
+      "end": 3.66
+    },
+    {
+      "word": "e",
+      "start": 3.66,
+      "end": 4.12
+    },
+    {
+      "word": "pronto.",
+      "start": 4.12,
+      "end": 4.32
+    },
+    {
+      "word": "Ele",
+      "start": 4.76,
+      "end": 4.86
+    },
+    {
+      "word": "entra",
+      "start": 4.86,
+      "end": 5.08
+    },
+    {
+      "word": "na",
+      "start": 5.08,
+      "end": 5.24
+    },
+    {
+      "word": "lista",
+      "start": 5.24,
+      "end": 5.66
+    },
+    {
+      "word": "com",
+      "start": 5.66,
+      "end": 6.28
+    },
+    {
+      "word": "o",
+      "start": 6.28,
+      "end": 6.36
+    },
+    {
+      "word": "histórico",
+      "start": 6.36,
+      "end": 6.74
+    },
+    {
+      "word": "de",
+      "start": 6.74,
+      "end": 6.88
+    },
+    {
+      "word": "pedidos",
+      "start": 6.88,
+      "end": 7.32
+    },
+    {
+      "word": "do",
+      "start": 7.32,
+      "end": 7.46
+    },
+    {
+      "word": "lado.",
+      "start": 7.46,
+      "end": 7.72
+    }
+  ]
+}
